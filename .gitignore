@@ -24,7 +24,7 @@ cache/
 data/angel_instruments.json
 data/upstox_instruments.json
 scrip_master.json
-data/deals/
+data/deals/pasted_deals.csv
 data/mcx_import/
 data/exchange_calendars/
 

@@ -609,11 +609,18 @@ class UpstoxProvider:
         if self._key_map is not None:
             return
         self._key_map = {}
-        import pathlib, json
-        for loc in [pathlib.Path("data/upstox_instruments.json"), pathlib.Path("upstox_instruments.json")]:
+        import pathlib, json, gzip
+        candidates = [
+            pathlib.Path("data/upstox_instruments.json"),
+            pathlib.Path("upstox_instruments.json"),
+            pathlib.Path("data/upstox_eq_instruments.json.gz"),
+            pathlib.Path(__file__).resolve().parents[1] / "data" / "upstox_eq_instruments.json.gz",
+        ]
+        for loc in candidates:
             if loc.exists():
                 try:
-                    data = json.loads(loc.read_text(encoding="utf-8"))
+                    raw_txt = gzip.decompress(loc.read_bytes()).decode("utf-8") if loc.suffix == ".gz" else loc.read_text(encoding="utf-8")
+                    data = json.loads(raw_txt)
                     for item in data:
                         seg = item.get("segment")
                         if seg in ("NSE_EQ", "BSE_EQ", "NSE_INDEX", "BSE_INDEX"):
