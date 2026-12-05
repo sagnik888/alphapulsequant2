@@ -1,0 +1,12 @@
+AlphaPulse Quant v6.8.2 — Cash-Equity-Only Pro Research & Conditional Paper OMS
+
+Fixed: FIFO after-fee realized/unrealized reconciliation; impossible NAV fail-close;
+Screener symbol/ISIN conflict rejection; quality/growth/value snapshot shortlist;
+user-source-date conflicting snapshot quarantine; no unfillable paper order for
+unmapped authenticated quote tokens; IST calendar date boundaries; 6.8.2 launcher
+build check; no-holdings quote label; historical 3,226 reference-only display.
+
+206 Python tests passed, JS/Python syntax passed, browser API bridge subset passed.
+NO live orders, NO F&O, NO full 3,226 broker-tick coverage, NO exchange-identical fills.
+Detailed audit: docs/V682_FORENSIC_INTEGRATION_REAUDIT.md
+Three original DOCX source reports retained unchanged in reference_reports/.

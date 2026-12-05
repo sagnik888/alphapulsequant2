@@ -1,0 +1,8 @@
+/* v6.5 hybrid risk, audit and fundamental panels; existing v6.4 Pro styles retained. */
+.ap65-spacing{margin-top:14px}.ap65-link{color:#65e0db;text-decoration:underline}.ap65-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}.ap65-form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ap65-form label{color:#b6d2df;font-size:12px}.ap65-form input{color:#b6d2df;max-width:240px;font-size:11px}#ap65-fundamentals-research{margin-bottom:12px}#ap65-risk-status .ap65-riskrow{display:flex;align-items:baseline;justify-content:space-between;padding:8px 0;border-bottom:1px solid #24364b;gap:8px;color:#bbd0e0;font-size:11px}#ap65-risk-status .ap65-riskrow strong{color:#98f1d2}#ap65-risk-status .ap65-riskrow strong.ap65-danger{color:#ffad9f}
+
+/* v6.6 shared operation panels, no new framework required */
+.ap66-heading{font-size:12px;color:#b8d8e9;font-weight:700;margin:16px 0 6px}
+#ap66-quality{display:block;margin:12px 0;max-height:335px;overflow:auto}
+#ap66-mtm-rows td{font-size:11px;color:#c4d6e0;padding:8px;border-bottom:1px solid #293c4b}
+#ap66-master-form input[type=file]{max-width:300px}

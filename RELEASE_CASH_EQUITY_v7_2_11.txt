@@ -1,0 +1,1 @@
+AlphaPulse Quant v7.2.11 - Macro / NSE flows reliability and data integrity fixes. Research/paper only. No live-order certification.

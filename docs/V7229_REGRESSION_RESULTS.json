@@ -1,0 +1,442 @@
+[
+  {
+    "file": "test_v64_unified_terminal.py",
+    "passed": 10,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.9,
+    "detail": ""
+  },
+  {
+    "file": "test_v64_guarded_research.py",
+    "passed": 17,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 5.77,
+    "detail": ""
+  },
+  {
+    "file": "test_v661_corrected_integration.py",
+    "passed": 12,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 4.01,
+    "detail": ""
+  },
+  {
+    "file": "test_v65_hybrid_integration.py",
+    "passed": 29,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 9.88,
+    "detail": ""
+  },
+  {
+    "file": "test_v662_audited_integration.py",
+    "passed": 19,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 4.02,
+    "detail": ""
+  },
+  {
+    "file": "test_v664_critical_regressions.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.85,
+    "detail": ""
+  },
+  {
+    "file": "test_v663_operator_scan_auth.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.91,
+    "detail": ""
+  },
+  {
+    "file": "test_cross_legacy_v6.py",
+    "passed": 29,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 17.82,
+    "detail": ""
+  },
+  {
+    "file": "test_v66_integrated_release.py",
+    "passed": 14,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 4.35,
+    "detail": ""
+  },
+  {
+    "file": "test_v670_equity_cash_pro.py",
+    "passed": 20,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 6.03,
+    "detail": ""
+  },
+  {
+    "file": "test_v67_cash_equity_pro.py",
+    "passed": 9,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.86,
+    "detail": ""
+  },
+  {
+    "file": "test_v681_screener_export_readiness.py",
+    "passed": 5,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.49,
+    "detail": ""
+  },
+  {
+    "file": "test_v682_cash_reaudit.py",
+    "passed": 13,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.61,
+    "detail": ""
+  },
+  {
+    "file": "test_v68_cash_research_paper.py",
+    "passed": 19,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.62,
+    "detail": ""
+  },
+  {
+    "file": "test_v690_hybrid_quant.py",
+    "passed": 20,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.69,
+    "detail": ""
+  },
+  {
+    "file": "test_v690_unified_hybrid_complete.py",
+    "passed": 10,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 4.92,
+    "detail": ""
+  },
+  {
+    "file": "test_v691_cash_integrity_risk.py",
+    "passed": 9,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.36,
+    "detail": ""
+  },
+  {
+    "file": "test_v693_cash_master_walkforward_settlement.py",
+    "passed": 19,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.72,
+    "detail": ""
+  },
+  {
+    "file": "test_v692_cash_ledger_identity.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.94,
+    "detail": ""
+  },
+  {
+    "file": "test_v695_strategy_screener_audit_fixes.py",
+    "passed": 10,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.07,
+    "detail": ""
+  },
+  {
+    "file": "test_v700_unified_cash_merge.py",
+    "passed": 21,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.7,
+    "detail": ""
+  },
+  {
+    "file": "test_v665_macro_integrity.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 26.77,
+    "detail": ""
+  },
+  {
+    "file": "test_v710_targeted_corrections.py",
+    "passed": 15,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.91,
+    "detail": ""
+  },
+  {
+    "file": "test_v720_audit_c01_to_c16_and_chart_action_verdict.py",
+    "passed": 24,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 5.55,
+    "detail": ""
+  },
+  {
+    "file": "test_v720_strategy_chart_repairs.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.43,
+    "detail": ""
+  },
+  {
+    "file": "test_v7211_macro_flows_reliability.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.55,
+    "detail": ""
+  },
+  {
+    "file": "test_v7212_macro_flows_integrity.py",
+    "passed": 12,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.51,
+    "detail": ""
+  },
+  {
+    "file": "test_v7213_macro_flows_recovery.py",
+    "passed": 10,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.32,
+    "detail": ""
+  },
+  {
+    "file": "test_v7214_macro_flows_live_readiness.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.29,
+    "detail": ""
+  },
+  {
+    "file": "test_v7214_unified_master_integration.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.02,
+    "detail": ""
+  },
+  {
+    "file": "test_v7215_end_to_end_audit_fixes.py",
+    "passed": 2,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.69,
+    "detail": ""
+  },
+  {
+    "file": "test_v7215_macro_flows_verified_state.py",
+    "passed": 9,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.39,
+    "detail": ""
+  },
+  {
+    "file": "test_v7216_macro_flows_resilience.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.27,
+    "detail": ""
+  },
+  {
+    "file": "test_v7217_unified_merge_guards.py",
+    "passed": 7,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.58,
+    "detail": ""
+  },
+  {
+    "file": "test_v7218_reaudit_regressions.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.3,
+    "detail": ""
+  },
+  {
+    "file": "test_v7210_macro_broker_auto.py",
+    "passed": 13,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 16.17,
+    "detail": ""
+  },
+  {
+    "file": "test_v7219_readiness_and_probe.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.48,
+    "detail": ""
+  },
+  {
+    "file": "test_v721_new_reaudit_fixes.py",
+    "passed": 7,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 4.3,
+    "detail": ""
+  },
+  {
+    "file": "test_v7220_metals_overlay.py",
+    "passed": 21,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.79,
+    "detail": ""
+  },
+  {
+    "file": "test_v7221_adversarial_integrity.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.13,
+    "detail": ""
+  },
+  {
+    "file": "test_v7222_source_acquisition_integrity.py",
+    "passed": 6,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.23,
+    "detail": ""
+  },
+  {
+    "file": "test_v7223_live_source_recovery.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.22,
+    "detail": ""
+  },
+  {
+    "file": "test_v7224_mcx_treasury_integration.py",
+    "passed": 11,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.65,
+    "detail": ""
+  },
+  {
+    "file": "test_v7225_macro_mcx_sync_regressions.py",
+    "passed": 7,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.04,
+    "detail": ""
+  },
+  {
+    "file": "test_v7226_macro_mcx_deep_integrity.py",
+    "passed": 13,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.71,
+    "detail": ""
+  },
+  {
+    "file": "test_v722_strict_structure.py",
+    "passed": 7,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.6,
+    "detail": ""
+  },
+  {
+    "file": "test_v723_backtest_integrity.py",
+    "passed": 6,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.0,
+    "detail": ""
+  },
+  {
+    "file": "test_v724_deep_backtest_audit.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 1.98,
+    "detail": ""
+  },
+  {
+    "file": "test_v725_donor_safe_merge.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.46,
+    "detail": ""
+  },
+  {
+    "file": "test_v727_macro_mcx_hardening.py",
+    "passed": 9,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 1.87,
+    "detail": ""
+  },
+  {
+    "file": "test_v726_hardened_regressions.py",
+    "passed": 45,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.62,
+    "detail": ""
+  },
+  {
+    "file": "test_v727_tick_chart_integrity.py",
+    "passed": 23,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.71,
+    "detail": ""
+  },
+  {
+    "file": "test_v728_paper_chronology_and_volume.py",
+    "passed": 6,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.63,
+    "detail": ""
+  },
+  {
+    "file": "test_v729_hybrid_integration.py",
+    "passed": 17,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 3.05,
+    "detail": ""
+  },
+  {
+    "file": "test_v729_macro_flows_repair.py",
+    "passed": 8,
+    "skipped": 0,
+    "rc": 0,
+    "seconds": 2.7,
+    "detail": ""
+  }
+]

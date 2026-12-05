@@ -1,0 +1,13 @@
+AlphaPulse Quant v7.2.6 — Hardened Research Hybrid
+
+BASE: user-uploaded v7.2.5 Verified Research Hybrid Full (existing Pro dashboard preserved).
+FIXED: financial-sector classification, model validity, annual period comparability,
+        scenario input mutation, OOF outcome-release purging/embargo, API/frontend
+        schema consistency, release identity, startup preflight, manifest completeness.
+TESTS: 393/393 tests passed across 27 isolated Python test files;
+       39 browser workflows / 66 local FastAPI calls / zero JS exceptions.
+SCOPE: cash equity research and funded FIFO paper ledger; authenticated read-only broker feed.
+NOT CLAIMED: 3,226 live quotes, verified filings, live exchange orders, capital
+             profitability, Windows-native acceptance or complete GUI verification.
+
+See README.md and docs/V726_INDEPENDENT_REAUDIT_AND_FIXES.md.

@@ -1,0 +1,77 @@
+[
+  {
+    "path": "static/cash-hybrid-quant.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-labs-v68.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-master-settlement.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-pro.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-snapshot-rank.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-unified-v70.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-universe-readiness.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/cash-v725-research.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/hybrid-ui.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/hybrid_v729.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/pro-chart-lite.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/pro-unified.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "static/screener-export-import.js",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "webapp/index.html:inline-script-0",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "path": "webapp/index.html:inline-script-1",
+    "ok": true,
+    "detail": ""
+  }
+]

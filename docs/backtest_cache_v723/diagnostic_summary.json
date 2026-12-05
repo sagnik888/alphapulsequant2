@@ -1,0 +1,80 @@
+{
+  "dataset": "bundled unverified ANGELONE_HISTORICAL 15m cache",
+  "strategy": "illustrative long-only first-hour range breakout; NOT Stage2/VCP or production scanner",
+  "cost_scenario_roundtrip_bps": 25.0,
+  "samples_by_symbol": {
+    "RELIANCE": {
+      "n": 34,
+      "net_mean_pct": -0.0484,
+      "net_median_pct": -0.2005,
+      "net_win_rate_pct": 35.29,
+      "gross_mean_pct": 0.2016
+    },
+    "SBIN": {
+      "n": 43,
+      "net_mean_pct": -0.0476,
+      "net_median_pct": -0.0772,
+      "net_win_rate_pct": 46.51,
+      "gross_mean_pct": 0.2024
+    },
+    "INFY": {
+      "n": 31,
+      "net_mean_pct": -0.0984,
+      "net_median_pct": -0.1811,
+      "net_win_rate_pct": 41.94,
+      "gross_mean_pct": 0.1516
+    },
+    "TCS": {
+      "n": 32,
+      "net_mean_pct": -0.1296,
+      "net_median_pct": -0.1883,
+      "net_win_rate_pct": 40.62,
+      "gross_mean_pct": 0.1204
+    },
+    "ITC": {
+      "n": 42,
+      "net_mean_pct": -0.2027,
+      "net_median_pct": -0.2155,
+      "net_win_rate_pct": 38.1,
+      "gross_mean_pct": 0.0473
+    }
+  },
+  "all_trades": {
+    "n": 182,
+    "net_mean_pct": -0.1066,
+    "net_median_pct": -0.1585,
+    "net_win_rate_pct": 40.66,
+    "gross_mean_pct": 0.1434
+  },
+  "in_sample": {
+    "n": 106,
+    "net_mean_pct": -0.2067,
+    "net_median_pct": -0.3481,
+    "net_win_rate_pct": 37.74,
+    "gross_mean_pct": 0.0433
+  },
+  "out_of_sample": {
+    "n": 76,
+    "net_mean_pct": 0.0329,
+    "net_median_pct": -0.0612,
+    "net_win_rate_pct": 44.74,
+    "gross_mean_pct": 0.2829
+  },
+  "oos_first_date": "2026-08-05",
+  "window": "2026-05-08 through 2026-11-04, depending on instrument",
+  "quality_counters": {
+    "sessions_seen": 617,
+    "incomplete_session": 69,
+    "eligible_sessions": 548,
+    "signals": 182
+  },
+  "critical_limitations": [
+    "Only 5 NSE equity tokens; no daily or weekly bars in bundled cache",
+    "Unverified broker-historical source; no independent exchange tape or corporate-action proof",
+    "No live depth, spreads, queue, partial fills, order acknowledgements or market impact",
+    "Fixed 25 bps round-trip sensitivity; not actual contract-note charges",
+    "Chronological partition only; no purged/embargoed walk-forward or strategy-selection correction",
+    "One-trade-per-instrument-day research observations; no portfolio capital allocation",
+    "No claim of out-of-sample predictive alpha or real-live trading readiness"
+  ]
+}

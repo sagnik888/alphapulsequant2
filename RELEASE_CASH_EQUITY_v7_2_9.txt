@@ -1,0 +1,16 @@
+ALPHAPULSE QUANT v7.2.9 — BROKER QUOTE CHRONOLOGY & PAPER ACCOUNT CONSISTENCY
+
+Full Windows Full Pro research and guarded PAPER app. Source is not certified for unattended live-money trading.
+
+Fixes:
+- Authoritative broker-exchange quote clocks persisted separately from local order/position processing clocks.
+- Operator stop/target amendments cannot be triggered by earlier exchange observations.
+- Removed global 650ms cross-symbol auto-match suppression for relevant active paper orders and protective positions.
+- Do not add broker daily-volume deltas to downloaded candles that may already contain those trades.
+- Broker-created candle volume is PARTIAL_TICK_ONLY and uses verified same-bucket cumulative deltas.
+- Historical API route aliases retained; new research method path /api/equity/v728/.
+- No synthetic/market-placeholder prices, no live broker order mutations.
+
+Run tests/test_v728_paper_chronology_and_volume.py and the full 29-file regression suite.
+
+Macro: offline explicit scenarios and source-qualified dated quote cache. Flows: independent read-only NSE disclosure status and operator refresh. Missing feed is never zero.

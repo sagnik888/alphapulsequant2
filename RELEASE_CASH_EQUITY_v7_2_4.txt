@@ -1,0 +1,19 @@
+AlphaPulse Quant v7.2.4 — Cash Equity Backtest Validation Release
+
+Retains v7.2.3 cash research, paper accounting, chart security and risk locks.
+
+Changes:
+- Intraday exploratory returns modeled next-bar OPEN to future same-session CLOSE;
+  missing/unfinished candles are excluded. Gross outcomes; no cost-adjusted edge.
+- Existing held-position take-profit gap at OPEN is resolved before intraday stop-low.
+- Single-stock helper abstains from ambiguous low-before-entry trigger candles.
+- Portfolio backtest explicitly reports dates using carried last-observed marks.
+- No artificial forward-fill of missing benchmark observations.
+- Unadjusted IID bootstrap no longer sets a certified alpha Boolean.
+- Risk/slippage settings must be finite, positive and operationally bounded;
+  explicit invalid zero is not silently replaced with defaults.
+- Intraday study labels and dashboard missing-volume/error handling clarified.
+
+No real broker orders; authenticated full-market prices, exchange-level fills,
+fully point-in-time historical screening and independent strategy alpha
+remain unverified. See docs/V724_DEEP_AUDIT.md.

@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.benchmarks/
+*.pyc
+*.pyo
+*.bak
+*.tmp
+*.log
+*.lock
+
+# Credentials, environment secrets, sessions & tokens (NEVER commit)
+.env
+*.env
+!.env.example
+data/angel_session.json
+data/upstox_session.json
+data/angel_lockout.json
+data/operations_settings.json
+
+# Generated runtime state, logs, caches & large broker downloads
+output/
+cache/
+data/angel_instruments.json
+data/upstox_instruments.json
+scrip_master.json
+data/deals/
+data/mcx_import/
+data/exchange_calendars/
+
+# SQLite WAL/journal state (bundled haiku_market_cache.sqlite3 kept for offline tests)
+*.db
+*.sqlite3-wal
+*.sqlite3-shm

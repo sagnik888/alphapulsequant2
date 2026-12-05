@@ -1,0 +1,128 @@
+"""Local DOM/FastAPI browser acceptance: actual UI scripts + real isolated FastAPI TestClient.
+This is NOT a Windows GUI or market-data integration test.
+"""
+from pathlib import Path
+import json,re,os,tempfile,time
+from playwright.sync_api import sync_playwright
+from fastapi.testclient import TestClient
+import sys
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+import api
+
+api.DB=Path(tempfile.mkdtemp(prefix='ap692_dom_'))/'paper.db'
+api.KILL_SWITCH.update({'active':False,'reason':'','updated_at':None})
+TOKEN=api._ADMIN_TOKEN
+html=(ROOT/'webapp/index.html').read_text()
+# defer scripts are injected after the DOM to preserve original load order
+external=[]
+def inline_script(m):
+    src=m.group(1)
+    if not src.startswith('/static/'):return m.group(0)
+    code=(ROOT/src.lstrip('/')).read_text()
+    tag='<script>'+code.replace('</script>','<\\/script>')+'</script>'
+    if ' defer' in m.group(0):
+        external.append(tag)
+        return ''
+    return tag
+html=re.sub(r'<script\s+src="([^\"]+)"[^>]*></script>',inline_script,html)
+html=html.replace('</body>','\n'.join(external)+'</body>')
+results=[];errors=[];called=[]
+with TestClient(api.app) as client:
+    def backend(source,url,options):
+        opt=options or {}
+        path=str(url)
+        if ':// ' in path: raise RuntimeError('invalid URL')
+        if path.startswith('http'):
+            from urllib.parse import urlsplit
+            path=urlsplit(path).path+(('?'+urlsplit(path).query) if urlsplit(path).query else '')
+        if not path.startswith('/'):
+            return {'status':404,'body':'{}'}
+        method=(opt.get('method') or 'GET').upper()
+        header=opt.get('headers') or {}
+        content=opt.get('body') or None
+        try:
+            resp=client.request(method,path,headers=header,content=content,timeout=25)
+            if path.startswith('/api/'):
+                called.append({'method':method,'path':path.split('?')[0], 'status':resp.status_code})
+            return {'status':resp.status_code,'body':resp.text,'content_type':resp.headers.get('content-type','application/json')}
+        except Exception as exc:
+            errors.append(f'BACKEND {method} {path}: {str(exc)[:250]}')
+            return {'status':500,'body':json.dumps({'detail':'Test bridge backend error'})}
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+        page=browser.new_page(viewport={'width':1400,'height':900})
+        page.on('pageerror',lambda exc: errors.append('JS '+str(exc)[:270]))
+        page.expose_binding('backendFetch',backend)
+        page.evaluate('''(token) => {
+          let state={'ap64_operator_token':token};
+          Object.defineProperty(window,'sessionStorage',{configurable:true,value:{getItem:(k)=>state[k]||null,setItem:(k,v)=>{state[k]=v},removeItem:(k)=>{delete state[k]}}});
+          window.fetch=async function(url,options={}) {
+            const headers=Object.fromEntries(new Headers(options.headers || {}));
+            const result=await window.backendFetch(String(url),{method:options.method||'GET',headers,body:typeof options.body==='string'?options.body:null});
+            return new Response(result.body,{status:result.status,headers:{'content-type':result.content_type}});
+          };
+        }''',TOKEN)
+        page.set_content(html,wait_until='domcontentloaded',timeout=30000)
+        page.wait_for_timeout(650)
+        print('DASHBOARD',page.title(),'JS errors',errors[:2])
+        print('SCRIPT_APIS',page.evaluate('typeof window.ap64AuthorizedFetch'),page.evaluate('typeof window.ap64SwitchTab'))
+        # Every interaction below runs the real frontend listener using DOM click,
+        # and retrieves its actual backend result from the isolated API.
+        taps=[('cashpro-refresh','cashpro-status'),
+              ('cashlab-refresh-performance','cashlab-perf-status'),
+              ('cashuniv-refresh','cashuniv-message'),
+              ('cashlab-mb-run','cashlab-mb-output'),
+              ('cashlab-dcf-run','cashlab-dcf-output'),
+              ('cashlab-forensic-run','cashlab-forensic-report'),
+              ('cashlab-decision-refresh','cashlab-decision-status'),
+              ('cashpro-run-research','cashpro-research-status')]
+        for button,output in taps:
+            try:
+                page.evaluate('(id)=>document.getElementById(id)?.click()',button)
+                page.wait_for_timeout(200)
+                text=page.locator('#'+output).text_content(timeout=5000)
+                results.append({'control':button,'output':(text or '')[:250]})
+                print('UI',button,repr((text or '')[:125]))
+            except Exception as exc:
+                errors.append(f'CONTROL {button}: {str(exc)[:200]}')
+        # Query each quant method with incomplete/no-input: it must report a
+        # labelled error and not mutate any funds. Some controls prepopulate data.
+        import math
+        print('QUANT_CONTROLS_PRESENT',page.locator('#cashhybrid-quant-panel').count())
+        demo_fixtures={
+          'dsr':{'daily_returns':[.001*math.sin(i*.4)+.0003 for i in range(80)],'n_trials':20},
+          'pbo':{'returns_matrix':[[.01*math.sin(i*.2)+.004,.01*math.cos(i*.2)-.001,.008*math.sin(i*.8)] for i in range(80)],'partitions':8},
+          'triple-barrier':{'bars':[{'open':v,'high':v*1.005,'low':v*.995,'close':v} for v in [100,101,102,103,104,105]],'signal_indices':[0,2]},
+          'reverse-dcf':{'price':100,'fcf_cr':100,'shares_cr':10,'net_debt_cr':0,'discount_pct':12,'terminal_growth_pct':4},
+          'liquidity-impact':{'order_value_inr':100000,'adv60_inr':10000000,'daily_vol_pct':2,'half_spread_bps':3},
+          'wilson-risk':{'wins':45,'trials':100,'mean_win_r':2,'mean_loss_r':1,'cost_r':.1},
+          'cusum-drift':{'realized_r':[-.5]*12,'baseline_mean_r':.5,'baseline_std_r':1},
+          'independent-benchmarks':{'strategy_daily_returns':[.001]*30,'benchmark_daily_returns':{'Fixture index':[-.002]*30}}
+        }
+        page.evaluate("document.getElementById('cashhybrid-readiness').click()")
+        page.wait_for_timeout(200)
+        results.append({'control':'cashhybrid-readiness','output':page.locator('#cashhybrid-status').inner_text()[:160]})
+        for method,fixture in demo_fixtures.items():
+            page.locator('#cashhybrid-method').select_option(method)
+            page.locator('#cashhybrid-payload').fill(json.dumps(fixture))
+            page.evaluate("document.getElementById('cashhybrid-run').click()")
+            page.wait_for_timeout(250)
+            line=page.locator('#cashhybrid-status').inner_text()
+            output=page.locator('#cashhybrid-output').inner_text()
+            results.append({'control':'cashhybrid-run:'+method,'output':line[:250]})
+            if 'Cannot evaluate' in line:errors.append('QUANT_METHOD_ERROR '+method+' '+line)
+            print('QUANT_UI',method,repr(line[:150]))
+        # Actual filter change event, not just a selector reference.
+        page.locator('#cashuniv-search').fill('RELIANCE')
+        page.wait_for_timeout(650)
+        results.append({'control':'cashuniv-search:input','output':page.locator('#cashuniv-message').inner_text()[:180]})
+        page.locator('#cashuniv-search').fill('')
+        page.wait_for_timeout(400)
+        print('RESEARCH_FILTER',results[-1]['output'][:120])
+        counts=page.evaluate('''() => ({total:document.querySelectorAll('button,input,select,textarea').length,
+        with_id:document.querySelectorAll('button[id],input[id],select[id],textarea[id]').length})''')
+        print('STATUS',page.locator('#cashpro-integrity-status').text_content())
+        print('RESULTS',len(results),'JS_ERRORS',errors[:3],'API_CALLS',len(called),'CONTROLS',counts)
+        page.screenshot(path=str(ROOT/'output'/'v692_dom_bridge_preview.png'),timeout=8000)
+        browser.close()
+(ROOT/'output'/'v692_browser_bridge_results.json').write_text(json.dumps({'results':results,'errors':errors,'api_calls':called,'control_counts':counts},indent=2),encoding='utf-8')

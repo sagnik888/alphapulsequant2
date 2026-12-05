@@ -1,0 +1,5512 @@
+{
+  "scope": "SOURCE_ONLY_NOT_RUNTIME_CERTIFICATION",
+  "control_count": 376,
+  "id_count": 289,
+  "id_referenced_count": 289,
+  "id_unreferenced": [],
+  "no_id_controls": 87,
+  "no_id_without_inline_or_data_action": 9,
+  "controls": [
+    {
+      "ordinal": 1,
+      "tag": "button",
+      "id": "tabBtnOverview",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnOverview",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 2,
+      "tag": "button",
+      "id": "tabBtnScreener",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnScreener",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 3,
+      "tag": "button",
+      "id": "tabBtnTvChart",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnTvChart",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 4,
+      "tag": "button",
+      "id": "tabBtnSignalsPaper",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnSignalsPaper",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 5,
+      "tag": "button",
+      "id": "tabBtnBacktest",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnBacktest",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 6,
+      "tag": "button",
+      "id": "tabBtnResearch",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnResearch",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 7,
+      "tag": "button",
+      "id": "tabBtnFlows",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnFlows",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 8,
+      "tag": "button",
+      "id": "tabBtnObos",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnObos",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 9,
+      "tag": "button",
+      "id": "tabBtnApi",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnApi",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 10,
+      "tag": "button",
+      "id": "tabBtnRisk",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnRisk",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 11,
+      "tag": "button",
+      "id": "tabBtnOperations",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tabBtnOperations",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 12,
+      "tag": "button",
+      "id": "btnLiveSync",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnLiveSync",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 13,
+      "tag": "input",
+      "id": "chkLiveMarketBar",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "chkLiveMarketBar",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 14,
+      "tag": "input",
+      "id": "chkAutoLiveScan",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "chkAutoLiveScan",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 15,
+      "tag": "button",
+      "id": "btnExportTv",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnExportTv",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 16,
+      "tag": "button",
+      "id": "btnExportCsv",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnExportCsv",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 17,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "ap64-cta",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 18,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "ap64-cta secondary",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 19,
+      "tag": "button",
+      "id": "ap64-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-refresh",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 20,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "ap64-link",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 21,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "ap64-link",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 22,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 23,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 24,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 25,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 26,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 27,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 28,
+      "tag": "button",
+      "id": "cashpro-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashpro-refresh",
+      "source_references": [
+        "hybrid-ui.js",
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 29,
+      "tag": "button",
+      "id": "cashlab-capture-nav",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-capture-nav",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 30,
+      "tag": "button",
+      "id": "cashlab-refresh-performance",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-refresh-performance",
+      "source_references": [
+        "hybrid-ui.js",
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 31,
+      "tag": "input",
+      "id": "cashlab-upload-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-upload-file",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 32,
+      "tag": "button",
+      "id": "cashlab-upload",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-upload",
+      "source_references": [
+        "cash-labs-v68.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 33,
+      "tag": "input",
+      "id": "cashlab-symbol",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-symbol",
+      "source_references": [
+        "cash-universe-readiness.js",
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 34,
+      "tag": "input",
+      "id": "cashlab-asof",
+      "name": null,
+      "type": "datetime-local",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-asof",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 35,
+      "tag": "select",
+      "id": "cashlab-basis",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-basis",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 36,
+      "tag": "button",
+      "id": "cashlab-forensic-run",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-forensic-run",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 37,
+      "tag": "input",
+      "id": "cashlab-mb-years",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-years",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 38,
+      "tag": "input",
+      "id": "cashlab-mb-growth",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-growth",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 39,
+      "tag": "input",
+      "id": "cashlab-mb-entry",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-entry",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 40,
+      "tag": "input",
+      "id": "cashlab-mb-exit",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-exit",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 41,
+      "tag": "input",
+      "id": "cashlab-mb-dilution",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-dilution",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 42,
+      "tag": "button",
+      "id": "cashlab-mb-run",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-mb-run",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 43,
+      "tag": "input",
+      "id": "cashlab-dcf-fcf",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-fcf",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 44,
+      "tag": "input",
+      "id": "cashlab-dcf-debt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-debt",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 45,
+      "tag": "input",
+      "id": "cashlab-dcf-shares",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-shares",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 46,
+      "tag": "input",
+      "id": "cashlab-dcf-discount",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-discount",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 47,
+      "tag": "input",
+      "id": "cashlab-dcf-growth",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-growth",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 48,
+      "tag": "input",
+      "id": "cashlab-dcf-terminal",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-terminal",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 49,
+      "tag": "button",
+      "id": "cashlab-dcf-run",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-dcf-run",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 50,
+      "tag": "button",
+      "id": "cashlab-decision-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-refresh",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 51,
+      "tag": "input",
+      "id": "cashlab-decision-symbol",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-symbol",
+      "source_references": [
+        "cash-universe-readiness.js",
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 52,
+      "tag": "select",
+      "id": "cashlab-decision-track",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-track",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 53,
+      "tag": "select",
+      "id": "cashlab-decision-state",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-state",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 54,
+      "tag": "select",
+      "id": "cashlab-decision-side",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-side",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 55,
+      "tag": "input",
+      "id": "cashlab-decision-source",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-source",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 56,
+      "tag": "input",
+      "id": "cashlab-decision-explain",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-explain",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 57,
+      "tag": "button",
+      "id": "cashlab-decision-add",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashlab-decision-add",
+      "source_references": [
+        "cash-labs-v68.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 58,
+      "tag": "button",
+      "id": "ap64-load-signals",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-load-signals",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 59,
+      "tag": "button",
+      "id": "ap64-reload-orders",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-reload-orders",
+      "source_references": [
+        "pro-unified.js",
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 60,
+      "tag": "input",
+      "id": "ap64-symbol",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-symbol",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 61,
+      "tag": "select",
+      "id": "ap64-side",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-side",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 62,
+      "tag": "select",
+      "id": "ap64-product",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-product",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 63,
+      "tag": "input",
+      "id": "ap64-qty",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-qty",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 64,
+      "tag": "input",
+      "id": "ap64-price",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-price",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 65,
+      "tag": "input",
+      "id": "ap64-stop",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-stop",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 66,
+      "tag": "input",
+      "id": "ap64-target",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-target",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 67,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta ap64-submit",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 68,
+      "tag": "button",
+      "id": "ap67-fetch-quote-btn",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-fetch-quote-btn",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 69,
+      "tag": "button",
+      "id": "ap67-instant-fill-btn",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-instant-fill-btn",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 70,
+      "tag": "input",
+      "id": "ap661-amend-id",
+      "name": null,
+      "type": "hidden",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-id",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 71,
+      "tag": "input",
+      "id": "ap661-amend-symbol",
+      "name": null,
+      "type": "hidden",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-symbol",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 72,
+      "tag": "input",
+      "id": "ap661-amend-token",
+      "name": null,
+      "type": "hidden",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-token",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 73,
+      "tag": "input",
+      "id": "ap661-amend-qty",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-qty",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 74,
+      "tag": "input",
+      "id": "ap661-amend-price",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-price",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 75,
+      "tag": "input",
+      "id": "ap661-amend-stop",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-stop",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 76,
+      "tag": "input",
+      "id": "ap661-amend-target",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-target",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 77,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 78,
+      "tag": "button",
+      "id": "ap661-amend-cancel",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-amend-cancel",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 79,
+      "tag": "button",
+      "id": "ap65-reconcile",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-reconcile",
+      "source_references": [
+        "hybrid-ui.js",
+        "cash-pro.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 80,
+      "tag": "input",
+      "id": "ap65-close-symbol",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-close-symbol",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 81,
+      "tag": "input",
+      "id": "ap65-close-qty",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-close-qty",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 82,
+      "tag": "input",
+      "id": "ap65-close-price",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-close-price",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 83,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta secondary",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 84,
+      "tag": "input",
+      "id": "ap661-protect-symbol",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-protect-symbol",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 85,
+      "tag": "input",
+      "id": "ap661-protect-stop",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-protect-stop",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 86,
+      "tag": "input",
+      "id": "ap661-protect-target",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-protect-target",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 87,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta secondary",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 88,
+      "tag": "button",
+      "id": "ap65-refresh-paper",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-refresh-paper",
+      "source_references": [
+        "hybrid-ui.js",
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 89,
+      "tag": "button",
+      "id": "ap67-reconcile-multi",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-reconcile-multi",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 90,
+      "tag": "button",
+      "id": "ap67-refresh-portfolio",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-refresh-portfolio",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 91,
+      "tag": "button",
+      "id": "ap64-reload-ops",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-reload-ops",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 92,
+      "tag": "input",
+      "id": "inputAngelClientId",
+      "name": null,
+      "type": "text",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "inputAngelClientId",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 93,
+      "tag": "input",
+      "id": "inputAngelPin",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "inputAngelPin",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 94,
+      "tag": "input",
+      "id": "inputAngelApiKey",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "inputAngelApiKey",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 95,
+      "tag": "input",
+      "id": "inputAngelTotp",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "inputAngelTotp",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 96,
+      "tag": "button",
+      "id": "btnSaveAngelCreds",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnSaveAngelCreds",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 97,
+      "tag": "button",
+      "id": "btnRefreshAngelToken",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRefreshAngelToken",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 98,
+      "tag": "button",
+      "id": "btnConnectAngelHub",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnConnectAngelHub",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 99,
+      "tag": "input",
+      "id": "inputUpstoxToken",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "inputUpstoxToken",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 100,
+      "tag": "button",
+      "id": "btnSaveUpstoxToken",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnSaveUpstoxToken",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 101,
+      "tag": "button",
+      "id": "btnRefreshWebhooks",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRefreshWebhooks",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 102,
+      "tag": "input",
+      "id": "ap64-operator-token",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-operator-token",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 103,
+      "tag": "button",
+      "id": "ap64-save-token",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-save-token",
+      "source_references": [
+        "pro-unified.js",
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 104,
+      "tag": "button",
+      "id": "ap64-clear-token",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-clear-token",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 105,
+      "tag": "button",
+      "id": "ap64-kill-on",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-kill-on",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 106,
+      "tag": "button",
+      "id": "ap64-kill-off",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-kill-off",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 107,
+      "tag": "button",
+      "id": "ap65-refresh-risk",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-refresh-risk",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 108,
+      "tag": "button",
+      "id": "ap65-refresh-audit",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-refresh-audit",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 109,
+      "tag": "button",
+      "id": "ap66-refresh-quality",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap66-refresh-quality",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 110,
+      "tag": "input",
+      "id": "ap66-master-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap66-master-file",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 111,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-btn",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 112,
+      "tag": "input",
+      "id": "ap661-calendar-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-calendar-file",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 113,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-btn",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 114,
+      "tag": "button",
+      "id": "ap66-refresh-mtm",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap66-refresh-mtm",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 115,
+      "tag": "select",
+      "id": "regimeSimulatorSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "regimeSimulatorSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 116,
+      "tag": "button",
+      "id": "btnJumpMacroHub",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnJumpMacroHub",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 117,
+      "tag": "input",
+      "id": "chkHideUnresolved",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "chkHideUnresolved",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 118,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 119,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 120,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 121,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 122,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 123,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 124,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-card glass-card",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 125,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 126,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 127,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 128,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 129,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 130,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 131,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 132,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 133,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 134,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 135,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 136,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 137,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 138,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "preset-pill px-2.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 139,
+      "tag": "select",
+      "id": "selectConfirmMode",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "selectConfirmMode",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 140,
+      "tag": "button",
+      "id": "btnResetFilters",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnResetFilters",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 141,
+      "tag": "input",
+      "id": "filterSearch",
+      "name": null,
+      "type": "text",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterSearch",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 142,
+      "tag": "select",
+      "id": "filterCap",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterCap",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 143,
+      "tag": "select",
+      "id": "filterSector",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterSector",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 144,
+      "tag": "select",
+      "id": "filterGradeSetup",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterGradeSetup",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 145,
+      "tag": "select",
+      "id": "filterInstFlow",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterInstFlow",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 146,
+      "tag": "select",
+      "id": "filterObos",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterObos",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 147,
+      "tag": "select",
+      "id": "filterSort",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "filterSort",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 148,
+      "tag": "select",
+      "id": "scanBatchLimitSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "scanBatchLimitSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 149,
+      "tag": "button",
+      "id": "btnPrevPage",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnPrevPage",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 150,
+      "tag": "button",
+      "id": "btnNextPage",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnNextPage",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 151,
+      "tag": "select",
+      "id": "velFactorSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "velFactorSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 152,
+      "tag": "select",
+      "id": "velDirSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "velDirSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 153,
+      "tag": "button",
+      "id": "btnOpenInTvTab",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnOpenInTvTab",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 154,
+      "tag": "input",
+      "id": "tvSymbolInput",
+      "name": null,
+      "type": "text",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvSymbolInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 155,
+      "tag": "button",
+      "id": "tvSymbolGoBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvSymbolGoBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 156,
+      "tag": "button",
+      "id": "tvOpenSearchModalBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvOpenSearchModalBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 157,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 158,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 159,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 160,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 161,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 162,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 163,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 164,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 165,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 166,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 167,
+      "tag": "select",
+      "id": "tvChartTypeSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvChartTypeSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 168,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 169,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 170,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 171,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 172,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 173,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 174,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 175,
+      "tag": "input",
+      "id": "tvToggleApSignals",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvToggleApSignals",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 176,
+      "tag": "input",
+      "id": "tvToggleS1S2Signals",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvToggleS1S2Signals",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 177,
+      "tag": "input",
+      "id": "tvTogglePineSignals",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvTogglePineSignals",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 178,
+      "tag": "input",
+      "id": "tvTogglePlanLines",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvTogglePlanLines",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 179,
+      "tag": "button",
+      "id": "tvRefreshSharedBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvRefreshSharedBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 180,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-amber-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 181,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-sky-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 182,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-blue-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 183,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-fuchsia-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 184,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-teal-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 185,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-yellow-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 186,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-purple-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 187,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-cyan-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 188,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-emerald-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 189,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-pink-500",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 190,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-slate-400",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 191,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-yellow-400",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 192,
+      "tag": "input",
+      "id": null,
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "accent-cyan-400",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 193,
+      "tag": "select",
+      "id": "tvOscPaneSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvOscPaneSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 194,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 195,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 196,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 197,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 198,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 199,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 200,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 201,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-1.5 py-0.5",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 202,
+      "tag": "button",
+      "id": "tvUndoDrawingBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvUndoDrawingBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 203,
+      "tag": "button",
+      "id": "tvClearDrawingsBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvClearDrawingsBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 204,
+      "tag": "button",
+      "id": "tvPanLeftBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvPanLeftBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 205,
+      "tag": "button",
+      "id": "tvPanRightSpaceBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvPanRightSpaceBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 206,
+      "tag": "button",
+      "id": "tvPanRightBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvPanRightBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 207,
+      "tag": "button",
+      "id": "tvResetViewBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvResetViewBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 208,
+      "tag": "button",
+      "id": "tvFullscreenBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvFullscreenBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 209,
+      "tag": "button",
+      "id": "tvQuickBuyBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvQuickBuyBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 210,
+      "tag": "button",
+      "id": "tvQuickSellBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvQuickSellBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 211,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "tv-dock-btn px-3",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 212,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "tv-dock-btn px-3",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 213,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "tv-dock-btn px-3",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 214,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "tv-dock-btn px-3",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 215,
+      "tag": "select",
+      "id": "tvSigTableFilter",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvSigTableFilter",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 216,
+      "tag": "select",
+      "id": "tvPinePresetSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvPinePresetSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 217,
+      "tag": "button",
+      "id": "tvRunPineOnChartBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvRunPineOnChartBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 218,
+      "tag": "button",
+      "id": "tvRunPineUniverseBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvRunPineUniverseBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 219,
+      "tag": "textarea",
+      "id": "tvPineCodeEditor",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvPineCodeEditor",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 220,
+      "tag": "button",
+      "id": "tvConnectBrokerBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvConnectBrokerBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 221,
+      "tag": "button",
+      "id": "tvDisconnectBrokerBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvDisconnectBrokerBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 222,
+      "tag": "button",
+      "id": "tvSyncMasterBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvSyncMasterBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 223,
+      "tag": "input",
+      "id": "tvImportCsvFile",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvImportCsvFile",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 224,
+      "tag": "button",
+      "id": "tvImportCsvBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvImportCsvBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 225,
+      "tag": "select",
+      "id": "tvAlertOpSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvAlertOpSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 226,
+      "tag": "input",
+      "id": "tvAlertPriceInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvAlertPriceInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 227,
+      "tag": "button",
+      "id": "tvAddAlertBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvAddAlertBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 228,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2.5 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 229,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2.5 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 230,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2.5 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 231,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2.5 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 232,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": true,
+      "selector": "px-2.5 py-1",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 233,
+      "tag": "button",
+      "id": "tvKillSwitchBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvKillSwitchBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 234,
+      "tag": "button",
+      "id": "tvOpenTicketModalBtn",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvOpenTicketModalBtn",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 235,
+      "tag": "select",
+      "id": "tvWatchFilterSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "tvWatchFilterSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 236,
+      "tag": "button",
+      "id": "btnRunBacktestNow",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRunBacktestNow",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 237,
+      "tag": "button",
+      "id": "btnExportBtTrades",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnExportBtTrades",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 238,
+      "tag": "select",
+      "id": "btYearsSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btYearsSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 239,
+      "tag": "select",
+      "id": "btMinGradeSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btMinGradeSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 240,
+      "tag": "select",
+      "id": "btExitModelSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btExitModelSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 241,
+      "tag": "input",
+      "id": "btMaxPosInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btMaxPosInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 242,
+      "tag": "input",
+      "id": "btHeatCapInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btHeatCapInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 243,
+      "tag": "input",
+      "id": "btSlipBpsInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btSlipBpsInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 244,
+      "tag": "select",
+      "id": "btSetupFilterSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btSetupFilterSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 245,
+      "tag": "input",
+      "id": "btBlockRiskOffChk",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btBlockRiskOffChk",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 246,
+      "tag": "input",
+      "id": "btSkipEventsChk",
+      "name": null,
+      "type": "checkbox",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btSkipEventsChk",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 247,
+      "tag": "button",
+      "id": "btnClearSavedRuns",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnClearSavedRuns",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 248,
+      "tag": "button",
+      "id": "cashuniv-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-refresh",
+      "source_references": [
+        "screener-export-import.js",
+        "hybrid-ui.js",
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 249,
+      "tag": "input",
+      "id": "cashuniv-search",
+      "name": null,
+      "type": "search",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-search",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 250,
+      "tag": "select",
+      "id": "cashuniv-status",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-status",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 251,
+      "tag": "select",
+      "id": "cashuniv-category",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-category",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 252,
+      "tag": "select",
+      "id": "cashuniv-financial",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-financial",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 253,
+      "tag": "button",
+      "id": "cashuniv-prev",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-prev",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 254,
+      "tag": "button",
+      "id": "cashuniv-next",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashuniv-next",
+      "source_references": [
+        "cash-universe-readiness.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 255,
+      "tag": "input",
+      "id": "cashmaster-asof",
+      "name": null,
+      "type": "date",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashmaster-asof",
+      "source_references": [
+        "cash-master-settlement.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 256,
+      "tag": "input",
+      "id": "cashmaster-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashmaster-file",
+      "source_references": [
+        "cash-master-settlement.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 257,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 258,
+      "tag": "button",
+      "id": "cashmaster-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashmaster-refresh",
+      "source_references": [
+        "cash-master-settlement.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 259,
+      "tag": "button",
+      "id": "cashsettle-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsettle-refresh",
+      "source_references": [
+        "cash-master-settlement.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 260,
+      "tag": "button",
+      "id": "cashintraday-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashintraday-refresh",
+      "source_references": [
+        "cash-master-settlement.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 261,
+      "tag": "input",
+      "id": "cashscreener-asof",
+      "name": null,
+      "type": "date",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashscreener-asof",
+      "source_references": [
+        "screener-export-import.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 262,
+      "tag": "input",
+      "id": "cashscreener-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashscreener-file",
+      "source_references": [
+        "screener-export-import.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 263,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 264,
+      "tag": "button",
+      "id": "cashscreener-coverage-refresh",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashscreener-coverage-refresh",
+      "source_references": [
+        "screener-export-import.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 265,
+      "tag": "select",
+      "id": "cashsnapshot-style",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-style",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 266,
+      "tag": "input",
+      "id": "cashsnapshot-asof",
+      "name": null,
+      "type": "date",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-asof",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 267,
+      "tag": "input",
+      "id": "cashsnapshot-min-roce",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-min-roce",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 268,
+      "tag": "input",
+      "id": "cashsnapshot-max-debt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-max-debt",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 269,
+      "tag": "input",
+      "id": "cashsnapshot-min-sales",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-min-sales",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 270,
+      "tag": "input",
+      "id": "cashsnapshot-max-pe",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-max-pe",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 271,
+      "tag": "input",
+      "id": "cashsnapshot-min-mcap",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-min-mcap",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 272,
+      "tag": "button",
+      "id": "cashsnapshot-run",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashsnapshot-run",
+      "source_references": [
+        "cash-snapshot-rank.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 273,
+      "tag": "select",
+      "id": "cashpro-track",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashpro-track",
+      "source_references": [
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 274,
+      "tag": "input",
+      "id": "cashpro-asof",
+      "name": null,
+      "type": "date",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashpro-asof",
+      "source_references": [
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 275,
+      "tag": "button",
+      "id": "cashpro-run-research",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashpro-run-research",
+      "source_references": [
+        "cash-pro.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 276,
+      "tag": "select",
+      "id": "cashhybrid-method",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashhybrid-method",
+      "source_references": [
+        "cash-hybrid-quant.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 277,
+      "tag": "button",
+      "id": "cashhybrid-run",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashhybrid-run",
+      "source_references": [
+        "cash-hybrid-quant.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 278,
+      "tag": "button",
+      "id": "cashhybrid-readiness",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashhybrid-readiness",
+      "source_references": [
+        "cash-hybrid-quant.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 279,
+      "tag": "textarea",
+      "id": "cashhybrid-payload",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "cashhybrid-payload",
+      "source_references": [
+        "cash-hybrid-quant.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 280,
+      "tag": "input",
+      "id": "v70-asof",
+      "name": null,
+      "type": "date",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-asof",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 281,
+      "tag": "select",
+      "id": "v70-limit",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-limit",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 282,
+      "tag": "button",
+      "id": "v70-run-tracks",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-run-tracks",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 283,
+      "tag": "button",
+      "id": "v70-source-readiness",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-source-readiness",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 284,
+      "tag": "select",
+      "id": "v70-method",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-method",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 285,
+      "tag": "button",
+      "id": "v70-evaluate",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-evaluate",
+      "source_references": [
+        "cash-unified-v70.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 286,
+      "tag": "textarea",
+      "id": "v70-json",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v70-json",
+      "source_references": [
+        "cash-unified-v70.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 287,
+      "tag": "select",
+      "id": "v725-method",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v725-method",
+      "source_references": [
+        "cash-v725-research.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 288,
+      "tag": "button",
+      "id": "v725-evaluate",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v725-evaluate",
+      "source_references": [
+        "cash-v725-research.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 289,
+      "tag": "button",
+      "id": "v725-readiness",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v725-readiness",
+      "source_references": [
+        "cash-v725-research.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 290,
+      "tag": "textarea",
+      "id": "v725-json",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "v725-json",
+      "source_references": [
+        "cash-v725-research.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 291,
+      "tag": "input",
+      "id": "ap65-fundamentals-file",
+      "name": null,
+      "type": "file",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-fundamentals-file",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 292,
+      "tag": "button",
+      "id": null,
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap64-cta",
+      "source_references": [],
+      "static_reference_present": null,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 293,
+      "tag": "input",
+      "id": "ap661-min-years",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-min-years",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 294,
+      "tag": "input",
+      "id": "ap661-min-roce",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-min-roce",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 295,
+      "tag": "input",
+      "id": "ap661-max-debt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap661-max-debt",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 296,
+      "tag": "button",
+      "id": "ap65-fundamentals-screen",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap65-fundamentals-screen",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 297,
+      "tag": "button",
+      "id": "ap67-seed-fundamentals-btn",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-seed-fundamentals-btn",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 298,
+      "tag": "button",
+      "id": "ap67-load-tracks",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-load-tracks",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 299,
+      "tag": "button",
+      "id": "ap67-run-forensics",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-forensics",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 300,
+      "tag": "input",
+      "id": "ap67-for-sym",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-for-sym",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 301,
+      "tag": "input",
+      "id": "ap67-for-sec",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-for-sec",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 302,
+      "tag": "select",
+      "id": "ap67-for-preset",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-for-preset",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 303,
+      "tag": "button",
+      "id": "ap67-run-dcf",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-dcf",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 304,
+      "tag": "input",
+      "id": "ap67-dcf-sym",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-sym",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 305,
+      "tag": "input",
+      "id": "ap67-dcf-px",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-px",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 306,
+      "tag": "input",
+      "id": "ap67-dcf-sh",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-sh",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 307,
+      "tag": "input",
+      "id": "ap67-dcf-fcff",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-fcff",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 308,
+      "tag": "input",
+      "id": "ap67-dcf-roic",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-roic",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 309,
+      "tag": "input",
+      "id": "ap67-dcf-wacc",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-wacc",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 310,
+      "tag": "input",
+      "id": "ap67-dcf-g1",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-g1",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 311,
+      "tag": "input",
+      "id": "ap67-dcf-gt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dcf-gt",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 312,
+      "tag": "button",
+      "id": "ap67-run-pead",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-pead",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 313,
+      "tag": "input",
+      "id": "ap67-pead-sym",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-sym",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 314,
+      "tag": "input",
+      "id": "ap67-pead-ebit",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-ebit",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 315,
+      "tag": "input",
+      "id": "ap67-pead-pbt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-pbt",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 316,
+      "tag": "input",
+      "id": "ap67-pead-ts",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-ts",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 317,
+      "tag": "input",
+      "id": "ap67-pead-ret",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-ret",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 318,
+      "tag": "input",
+      "id": "ap67-pead-vol",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-pead-vol",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 319,
+      "tag": "button",
+      "id": "ap67-run-pit-mwpl",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-pit-mwpl",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 320,
+      "tag": "button",
+      "id": "ap67-run-bitemporal-p37",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-bitemporal-p37",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 321,
+      "tag": "button",
+      "id": "ap67-run-sast-regime5",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-sast-regime5",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 322,
+      "tag": "button",
+      "id": "ap67-run-counterfactual",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-counterfactual",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 323,
+      "tag": "button",
+      "id": "ap67-run-sebi-fault20",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-sebi-fault20",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 324,
+      "tag": "button",
+      "id": "ap67-run-14panel-status",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-14panel-status",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 325,
+      "tag": "select",
+      "id": "rsYearsSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "rsYearsSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 326,
+      "tag": "button",
+      "id": "btnRunResearchNow",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRunResearchNow",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 327,
+      "tag": "select",
+      "id": "macroScenarioSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroScenarioSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 328,
+      "tag": "button",
+      "id": "btnSyncLiveMacro",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnSyncLiveMacro",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 329,
+      "tag": "button",
+      "id": "btnApplyMacroScenario",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnApplyMacroScenario",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 330,
+      "tag": "input",
+      "id": "macroInputCrude",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputCrude",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 331,
+      "tag": "input",
+      "id": "macroInputNatgas",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputNatgas",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 332,
+      "tag": "input",
+      "id": "macroInputUsdinr",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputUsdinr",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 333,
+      "tag": "input",
+      "id": "macroInputUs10y",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputUs10y",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 334,
+      "tag": "input",
+      "id": "macroInputFed",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputFed",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 335,
+      "tag": "input",
+      "id": "macroInputRbi",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "macroInputRbi",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 336,
+      "tag": "button",
+      "id": "btnBuildSectorMap",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnBuildSectorMap",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 337,
+      "tag": "button",
+      "id": "btnRefreshFlowSources",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRefreshFlowSources",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 338,
+      "tag": "button",
+      "id": "btnApplyDealsCsv",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnApplyDealsCsv",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 339,
+      "tag": "button",
+      "id": "btnApplyFpiCsv",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnApplyFpiCsv",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 340,
+      "tag": "button",
+      "id": "btnApplyEventsCsv",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnApplyEventsCsv",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 341,
+      "tag": "textarea",
+      "id": "txtDealsCsvInput",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "txtDealsCsvInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 342,
+      "tag": "textarea",
+      "id": "txtFpiCsvInput",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "txtFpiCsvInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 343,
+      "tag": "textarea",
+      "id": "txtEventsCsvInput",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "txtEventsCsvInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 344,
+      "tag": "button",
+      "id": "btnRunIntradayScan",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRunIntradayScan",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 345,
+      "tag": "button",
+      "id": "btnRunIntradayStudy",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRunIntradayStudy",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 346,
+      "tag": "select",
+      "id": "apiRouterSelect",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "apiRouterSelect",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 347,
+      "tag": "input",
+      "id": "rateUtilSlider",
+      "name": null,
+      "type": "range",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "rateUtilSlider",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 348,
+      "tag": "button",
+      "id": "btnRefreshTelemetry",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnRefreshTelemetry",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 349,
+      "tag": "input",
+      "id": "riskCapitalInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "riskCapitalInput",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 350,
+      "tag": "input",
+      "id": "riskPctInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "riskPctInput",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 351,
+      "tag": "input",
+      "id": "maxPosPctInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "maxPosPctInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 352,
+      "tag": "input",
+      "id": "advCapPctInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "advCapPctInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 353,
+      "tag": "input",
+      "id": "atrMultInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "atrMultInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 354,
+      "tag": "input",
+      "id": "targetRInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "targetRInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 355,
+      "tag": "button",
+      "id": "btnApplyRiskSettings",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "btnApplyRiskSettings",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 356,
+      "tag": "input",
+      "id": "costSimValueInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "costSimValueInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 357,
+      "tag": "input",
+      "id": "costSimTurnoverInput",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "costSimTurnoverInput",
+      "source_references": [
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 358,
+      "tag": "button",
+      "id": "ap67-run-kelly",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-kelly",
+      "source_references": [
+        "hybrid-ui.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 359,
+      "tag": "button",
+      "id": "ap67-run-contract-note",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-contract-note",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 360,
+      "tag": "input",
+      "id": "ap67-kelly-neff",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-neff",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 361,
+      "tag": "input",
+      "id": "ap67-kelly-phat",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-phat",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 362,
+      "tag": "input",
+      "id": "ap67-kelly-tgt",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-tgt",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 363,
+      "tag": "input",
+      "id": "ap67-kelly-stop",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-stop",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 364,
+      "tag": "input",
+      "id": "ap67-kelly-cost",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-cost",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 365,
+      "tag": "input",
+      "id": "ap67-kelly-dd",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-dd",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 366,
+      "tag": "input",
+      "id": "ap67-kelly-px",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-px",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 367,
+      "tag": "select",
+      "id": "ap67-kelly-prod",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-kelly-prod",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 368,
+      "tag": "button",
+      "id": "ap67-run-dsr",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-dsr",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 369,
+      "tag": "button",
+      "id": "ap67-run-cusum",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-run-cusum",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 370,
+      "tag": "input",
+      "id": "ap67-dsr-trials",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dsr-trials",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 371,
+      "tag": "input",
+      "id": "ap67-dsr-bars",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-dsr-bars",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 372,
+      "tag": "input",
+      "id": "ap67-cusum-r",
+      "name": null,
+      "type": null,
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-cusum-r",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 373,
+      "tag": "input",
+      "id": "ap67-cusum-mu",
+      "name": null,
+      "type": "number",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap67-cusum-mu",
+      "source_references": [
+        "hybrid-ui.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 374,
+      "tag": "input",
+      "id": "ap663-dialog-token",
+      "name": null,
+      "type": "password",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap663-dialog-token",
+      "source_references": [
+        "pro-unified.js",
+        "index.html inline"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 375,
+      "tag": "button",
+      "id": "ap663-auth-cancel",
+      "name": null,
+      "type": "button",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap663-auth-cancel",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    },
+    {
+      "ordinal": 376,
+      "tag": "button",
+      "id": "ap663-auth-submit",
+      "name": null,
+      "type": "submit",
+      "has_inline_event": false,
+      "has_data_action": false,
+      "selector": "ap663-auth-submit",
+      "source_references": [
+        "pro-unified.js"
+      ],
+      "static_reference_present": true,
+      "end_to_end_wiring_certified": false
+    }
+  ],
+  "limitations": [
+    "Static reference does not establish real event handling",
+    "Delegated selectors and dynamic controls require separate browser tests",
+    "Backend field and setting persistence must be tested as complete request->response->DB roundtrips"
+  ]
+}

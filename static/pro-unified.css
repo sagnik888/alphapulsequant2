@@ -1,0 +1,58 @@
+/* v6.4 — native single-terminal navigation and operations. Self-contained module CSS. */
+:root { color-scheme: dark; --ap64-bg:#050a12; --ap64-panel:#0d1828; --ap64-card:#101f32; --ap64-border:#24364d; --ap64-muted:#9badc2; --ap64-aqua:#4dd4cb; --ap64-white:#e8f1fb; }
+.ap64-status-banner { background:#3b1f26;color:#ffdddd;text-align:center;font:600 11px/1.3 system-ui, sans-serif;padding:6px 14px;border-bottom:1px solid #874955; }
+.ap64-tabs { display:flex;align-items:center;flex-wrap:nowrap;overflow:auto hidden;gap:5px;padding:5px;background:#0e1929;border:1px solid #23384e;border-radius:12px;max-width:100%;scrollbar-width:thin;scrollbar-color:#3a5269 #0e1929; }
+.ap64-tab { white-space:nowrap;flex:0 0 auto;display:inline-block;padding:9px 12px;font:650 11px/1 system-ui,sans-serif;border:1px solid transparent;border-radius:8px;background:transparent;color:#b7cadd;cursor:pointer;transition:background .15s,border-color .15s; }
+.ap64-tab:hover {background:#1d3247;color:white;} .ap64-tab.is-active {background:#186e79;color:#edffff;border-color:#49c7c8;box-shadow:0 3px 9px #001b2280;} .ap64-tab:focus-visible,.ap64-cta:focus-visible,.ap64-shortcuts button:focus-visible {outline:2px solid #75e8e3;outline-offset:3px}
+.ap64-workspace {display:flex;flex-direction:column;gap:16px;margin-bottom:20px;color:var(--ap64-white);font:13px/1.45 system-ui,-apple-system,sans-serif;} .ap64-workspace.hidden {display:none!important;} .ap64-workspace * {box-sizing:border-box;}
+.ap64-head {display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:12px 1px 4px;} .ap64-head h2 {font-size:clamp(22px,3vw,31px);font-weight:750;letter-spacing:-.7px;margin:4px 0 5px;color:#eaf6ff;} .ap64-head p {color:var(--ap64-muted);font-size:12px;margin:2px 0 0;} .ap64-eyebrow {font-size:10px;letter-spacing:1.7px;color:#60d9d0;font-weight:750;} .ap64-period {color:#49d8d0;}.ap64-head-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ap64-cta {background:#168c89;color:#f3ffff;border:1px solid #3abfba;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;} .ap64-cta.secondary {background:#152439;border-color:#34485f;color:#d5e4f4;} .ap64-cta.danger {background:#6d263c;border-color:#c95666;} .ap64-cta:disabled {opacity:.45;cursor:not-allowed;} .ap64-cta:hover:not(:disabled) {filter:brightness(1.15);}
+.ap64-warning {display:flex;gap:12px;align-items:center;background:#271922;border:1px solid #663b46;border-radius:10px;padding:11px 13px;color:#cfd8e4;flex-wrap:wrap;} .ap64-warning b{color:#ffc0bb;font-size:11px;} .ap64-warning span{flex:1;color:#c9b4be;font-size:11px;} .ap64-warning strong{border:1px solid #c3535d;background:#47232c;color:#ffd5cd;font-size:10px;padding:5px 9px;border-radius:100px;} .ap64-warning .ap64-critical{background:red;color:white;}
+.ap64-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;} .ap64-columns{display:grid;grid-template-columns: minmax(0,1.7fr) minmax(0,1fr);gap:12px;} #viewSignalsPaper .ap64-columns,#viewOperations .ap64-columns{grid-template-columns:repeat(2,minmax(0,1fr));} .ap64-panel {background:linear-gradient(140deg, #0f2133,#0b1725);border:1px solid var(--ap64-border);border-radius:12px;padding:17px;min-width:0;box-shadow:0 14px 35px #00000013;}.ap64-kpi {min-height:114px;display:flex;flex-direction:column;gap:7px;}.ap64-kpi small,.ap64-panel-head small{color:#8bb5c0;font-size:10px;font-weight:800;letter-spacing:1.2px;}.ap64-kpi>b {font:750 clamp(18px,2vw,27px)/1.1 system-ui,sans-serif;letter-spacing:-.5px;color:#f6f9ff;}.ap64-kpi>span{color:var(--ap64-muted);font-size:11px;} .ap64-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap;} .ap64-panel-head h3 {margin:5px 0 0;font-size:15px;font-weight:750;color:#f2fbff;}.ap64-link{border:none;background:none;color:#66e6db;cursor:pointer;font-size:11px;font-weight:700;} .ap64-muted,.ap64-caption,.ap64-footnote {color:var(--ap64-muted);font-size:11px;line-height:1.5;} .ap64-caption{margin-top:10px;}
+.ap64-table-wrap{max-height:410px;overflow:auto;border:1px solid #22354c;border-radius:8px;scrollbar-width:thin;background:#08121f;position:relative;} .ap64-table{border-collapse:collapse;width:100%;font-size:11px;min-width:640px;text-align:left;} .ap64-table th{padding:10px 10px;position:sticky;top:0;background:#13283c;color:#91acba;font-size:10px;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;z-index:2;} .ap64-table td{padding:10px;color:#d3e3ed;border-top:1px solid #1c3248;font-variant-numeric:tabular-nums;} .ap64-table td:first-child{color:#f4fbff;} .ap64-table tr:hover td{background:#142639;} .ap64-table.compact{min-width:100%;} .ap64-table.compact th, .ap64-table.compact td{padding:6px 10px;font-size:11px;} .overflow-auto{overflow:auto!important;} .overflow-y-auto{overflow-y:auto!important;} .overflow-x-auto{overflow-x:auto!important;} .ap64-empty{text-align:center;padding:22px!important;color:#9bb0bf!important;}.ap64-pill{display:inline-flex;border:1px solid #37667a;background:#13384b;border-radius:50px;padding:4px 8px;color:#7ee1df;font-weight:700;font-size:9px;white-space:nowrap;} .ap64-pill.amber {background:#47341b;border-color:#80602b;color:#ffd38a;}
+.ap64-health-grid {display:grid;gap:0;} .ap64-health-grid>div {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #24364b;} .ap64-health-grid span{color:#9bb2c5;font-size:11px;} .ap64-health-grid b{color:#b3e9e2;font-size:11px;text-align:right;} .ap64-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;} .ap64-shortcuts button {background:#12283a;border:1px solid #315064;color:#d7e9f4;border-radius:8px;min-height:48px;padding:10px;text-align:left;font-size:12px;cursor:pointer;} .ap64-shortcuts button:hover {border-color:#39cabc;background:#1a3949;}
+.ap64-paper-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.ap64-paper-fields label{display:flex;flex-direction:column;gap:5px;color:#b8cad8;font-size:11px;}.ap64-paper-fields input,.ap64-paper-fields select,.ap64-access input {background:#081524;border:1px solid #345068;border-radius:7px;padding:10px;color:#eff9ff;width:100%;font-size:12px;} .ap64-paper-fields .ap64-submit{align-self:end;min-height:38px;} .ap64-paper-fields input:focus,.ap64-access input:focus {outline:1px solid #40dad5;}.ap64-workspace p[role=status]{min-height:20px;}.ap64-cancel{background:#5e2636;border:1px solid #a44c60;color:#ffe0e3;border-radius:6px;padding:5px 8px;cursor:pointer;font-size:10px;}.ap64-access{display:flex;align-items:stretch;gap:8px;}.ap64-access input{flex:1;min-width:100px;}.ap64-separator{height:1px;background:#273b50;margin:18px 0;}.ap64-json{font:11px/1.6 ui-monospace,Consolas,monospace;background:#071522;border:1px solid #1d364e;padding:13px;white-space:pre-wrap;overflow:auto;max-height:350px;border-radius:8px;color:#aacbdb;}
+/* Make the existing terminal's crowded top bar and tab row consume less vertical space. */
+body > header {position:sticky;top:0;} #ap64-primary-nav{flex:1;min-width:260px;} header .max-w-\[1680px\] {max-width:none;}
+@media(max-width:1024px){.ap64-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.ap64-columns,#viewSignalsPaper .ap64-columns,#viewOperations .ap64-columns{grid-template-columns:1fr;}.ap64-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.ap64-head{align-items:start;}.ap64-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.ap64-panel{padding:12px;}.ap64-shortcuts{grid-template-columns:1fr;}.ap64-paper-fields{grid-template-columns:1fr;}.ap64-access{flex-wrap:wrap;} .ap64-access input{flex-basis:100%;}.ap64-workspace{gap:11px;}}
+
+.ap64-run-controls[hidden]{display:none!important;}
+
+/* HTML hidden attribute must supersede the grid declaration on editable order forms. */
+#ap661-amend-form[hidden] { display:none !important; }
+
+/* 6.6.3 explicit, accessible local operator authorization before protected scans. */
+.ap663-scan-auth{font:600 10px/1.4 system-ui,sans-serif;color:#f1c787;max-width:160px}
+.ap663-auth-dialog{border:1px solid #3b8292;border-radius:14px;background:#0c1a2b;color:#e4f2ff;max-width:min(96vw,490px);width:490px;padding:23px;box-shadow:0 25px 75px #000b;}
+.ap663-auth-dialog::backdrop{background:#020713dc;backdrop-filter:blur(4px)}
+.ap663-auth-dialog form{display:grid;gap:12px}
+.ap663-auth-dialog h2{font:750 20px/1.3 system-ui,sans-serif}
+.ap663-auth-dialog p,.ap663-auth-dialog label{font:500 12px/1.6 system-ui,sans-serif;color:#b6cce0}
+.ap663-auth-dialog label{color:#dfedf9;font-weight:750}
+.ap663-auth-dialog input{width:100%;padding:12px;background:#071223;border:1px solid #51738f;border-radius:8px;color:white;font-size:14px}
+.ap663-auth-dialog input:focus-visible{outline:2px solid #57d0c8;outline-offset:2px}
+.ap663-auth-dialog code{background:#173248;padding:1px 4px;border-radius:3px;color:#85e7dc}
+.ap663-auth-dialog .ap663-auth-help{font-size:11px}
+.ap663-auth-dialog .ap663-auth-actions{display:flex;justify-content:flex-end;gap:9px}
+.ap663-auth-dialog button{background:#127d79;border:1px solid #39a8a2;border-radius:8px;padding:10px 13px;color:white;font-weight:700;cursor:pointer}
+.ap663-auth-dialog #ap663-auth-cancel{background:#17283a;border-color:#415365}
+.ap663-auth-dialog button:disabled{opacity:.4}
+.ap663-auth-dialog #ap663-dialog-status{color:#eec37a;min-height:17px}
+
+/* v6.7 cash equity paper portfolio, contained in the existing single terminal */
+.cashpro-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0 18px}
+.cashpro-kpi{padding:12px 14px;border:1px solid rgba(115,140,170,.3);background:rgba(15,25,40,.5);border-radius:12px;min-width:0}
+.cashpro-kpi small{display:block;color:#9eafc4;font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.cashpro-kpi b{display:block;color:#ecf2ff;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cashpro-kpi b.cashpro-loss{color:#fa8891}.cashpro-kpi b.cashpro-gain{color:#63ddb3}
+#cashpro-positions td,#cashpro-ledger td,#cashpro-research-rows td{font-size:11px;font-variant-numeric:tabular-nums}
+#cashpro-track,#cashpro-asof{min-width:150px;background:#0d1725;color:#e2eaf7;border:1px solid #364257;border-radius:8px;padding:7px}
+@media(max-width:520px){.cashpro-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cashpro-kpi b{font-size:15px}}
+
+/* v6.8 verified-cash research & paper analytics; inherited Pro Terminal typography */
+.cashlab-block{margin-top:12px}.cashlab-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:12px 0}
+.cashlab-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#aab8d5;min-width:120px;flex:1}
+.cashlab-controls input,.cashlab-controls select{border:1px solid #334665;border-radius:7px;background:#101a30;color:#e6ebf8;padding:8px;max-width:100%;min-width:0}
+.cashlab-controls button{min-width:145px}.cashlab-result{background:rgba(16,26,48,.6);border:1px solid #334665;border-radius:7px;padding:12px;margin:8px 0 17px;color:#ced9ef;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font:12px/1.5 ui-monospace,Consolas,monospace}
+.cashlab-block h4{font-weight:650;padding:7px 0 2px}.cashlab-block .ap64-table{min-width:850px}

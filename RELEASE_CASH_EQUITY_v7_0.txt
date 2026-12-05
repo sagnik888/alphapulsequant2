@@ -1,0 +1,7 @@
+ALPHAPULSE QUANT v7.0.0 UNIFIED CASH EQUITY PRO HYBRID
+Base: v6.9.3 safety + research/paper ledger.
+Selected donor: v6.9.0 Unified research concepts, rebuilt with strict data and authorization checks.
+Single terminal /pro · Read-only broker market data · GUARDED paper only.
+No real broker order placement. No synthetic prices or synthetic performance evidence.
+Current manifest: docs/V700_RELEASE_SHA256.txt
+See docs/V700_UNIFIED_INTEGRATION_AUDIT.md.

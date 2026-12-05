@@ -1,0 +1,5 @@
+AlphaPulse Quant v7.2.2 — Source-aware Cash Equity Research and Guarded Paper OMS
+Backend build: 7.2.2-strategy-structure-cash-hybrid
+Added: strict VCP + pocket-pivot research diagnostics, real timestamped 1W/1D/15m confluence laboratory, optional strict setup gates, no favorable missing-data bonuses.
+Restrictions: real broker orders locked; research-supplied bars cannot fill a paper order. No verified live full-universe coverage or certified strategy accuracy.
+See docs/V722_RELEASE_NOTES.md for testing and limitations.

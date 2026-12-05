@@ -1,0 +1,9 @@
+AlphaPulse Quant v7.2.24 — MCX India + Official Treasury Source Recovery
+
+Based on v7.2.23 full Windows Unified Master application.
+- Independent MCX INR seven-commodity contract import and optional exact-contract broker daily history.
+- Official US Treasury 10Y/3M daily par yield sources ahead of Yahoo fallback, with source-specific units.
+- API and Full Pro Macro & Flows UI integration; preserves core international commodity engine.
+- Read-only flow refresh unchanged, no synthetic market observations or live broker orders.
+- Source correctness, date/expiry, provenance, contract rolls, missing-data fail-closed tests.
+- Current complete real source coverage on user's own Windows broker setup remains NOT VERIFIED.

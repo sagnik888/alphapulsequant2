@@ -1,0 +1,5 @@
+AlphaPulse Quant v7.2.18 — Unified Master + Provider Recovery (13 November 2026 IST)
+
+Source: verified v7.2.17 Unified Master + Resilience FULL WINDOWS ZIP.
+Retains full equity_cash_pro engine, cash paper accounting, 38,003 imported historical observations and all existing API routes.
+Changes: NSE daily->historical bulk/block resilient fallback on HTTP/transport errors, validate delivery CSV before caching, retry transient/negative source responses. No simulated prices, no live order enabling.

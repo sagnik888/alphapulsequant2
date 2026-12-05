@@ -1,0 +1,13 @@
+ALPHAPULSE QUANT v6.9.2 — CASH EQUITY HYBRID
+=================================================
+Reaudit of exact v6.9.1 shipped ZIP and its 235/235 baseline tests.
+Hardened fill/cash economic reconciliation; canonical NSE security IDs and
+legacy suffix close-only support; persistent expiry for unfilled DAY amendments;
+dashboard integrity error visibility; exact build-check sync.
+
+NO real broker orders. No derivatives. No synthetic market prices for paper
+fills. Existing paper matcher: only 13 NSE reference-token mappings; full
+3,226-company real-time data, partial/depth fills and validated investment
+predictions NOT established.
+
+See docs/V692_DEEP_REAUDIT_AND_CORRECTIONS.md for evidence and remaining gaps.

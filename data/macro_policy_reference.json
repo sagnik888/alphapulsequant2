@@ -1,0 +1,7 @@
+{
+  "rbi_repo_pct": 5.50,
+  "effective_date": "2026-10-07",
+  "observed_date": "2026-11-10",
+  "source_url": "https://www.rbi.org.in/",
+  "note": "Official RBI repo-rate reference checked 2026-11-10. Expires after 14 days; not a live market feed. ^IRX is a Treasury bill proxy, not Fed policy rate."
+}

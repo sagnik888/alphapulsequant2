@@ -1,0 +1,5 @@
+AlphaPulse Quant v6.8.0 | Cash equity only, paper only; three DOCX requirements source originals preserved.
+Full release: docs/V680_CASH_EQUITY_REAUDIT_AND_RELEASE.md
+Requirement ledger: docs/V680_THREE_REPORT_CASH_ONLY_REQUIREMENTS.md
+Python offline tests: 188 passed; JS syntax validation passed.
+Real broker orders disabled; fills are conditional simulations, not exchange-real.

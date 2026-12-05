@@ -1,0 +1,5 @@
+AlphaPulse Quant v6.7.0 CASH EQUITY PRO
+Run start.bat on Windows 11. Python 3.11+ needed.
+Main terminal: http://127.0.0.1:6080/pro
+Only paper orders; live broker order execution disabled. A configured authenticated quote API is required for tick-matched fills; otherwise no fills and no invented live P&L.
+See docs/V670_CASH_EQUITY_REAUDIT_AND_RELEASE.md for details and limitations.

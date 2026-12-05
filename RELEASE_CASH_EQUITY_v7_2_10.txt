@@ -1,0 +1,4 @@
+AlphaPulse Quant v7.2.10 — Automatic Broker-First Macro with Yahoo Per-Factor Fallback
+
+Original base v7.2.9. See docs/V7210_MACRO_AUTO_BROKER_YAHOO_AUDIT.md.
+Data refresh is read-only and nonblocking. Instrument mapping is required for broker macro benchmarks; unsupported benchmarks use Yahoo daily. All six required factors plus dated RBI reference must independently qualify for a live-data-derived scenario. Broker credentials and market-data entitlements were not provided during testing.

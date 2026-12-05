@@ -1,0 +1,3 @@
+AlphaPulse Quant 6.9.3 — Indian Cash Equity Research/Paper (NO REAL BROKER ORDERS)
+Re-audited source-dated master candidate import, provisional T+1 view, purged research walkforward, L1 non-mutating partial-fill scenario, MIS closeout alert and three-FY ranker fix.
+Full release evidence: docs/V693_INDEPENDENT_CASH_AUDIT.md.

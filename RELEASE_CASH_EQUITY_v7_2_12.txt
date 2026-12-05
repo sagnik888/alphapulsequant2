@@ -1,0 +1,6 @@
+AlphaPulse Quant v7.2.12 — Macro/Flows Provider Hardening
+Source: user-supplied 7.2.11 ZIP.
+Single Full Pro terminal, strict source timestamps, no synthetic prices.
+New: nonblocking authenticated refresh jobs; official RBI reference revalidation; NSE daily+historicalOR CSV validation and fallback; independent FII/DII observations.
+See README.md, docs/V7212_MACRO_FLOWS_REAUDIT.md, and audit report.
+Not a certified live-order application. No guaranteed market-data availability or trading win rate.

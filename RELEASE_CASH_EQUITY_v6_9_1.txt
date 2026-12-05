@@ -1,0 +1,20 @@
+AlphaPulse Quant v6.9.1 — Cash-Equity Hybrid Integrity Release
+
+Base: clean extracted distributed v6.9.0 ZIP. Cash-only NSE/BSE research;
+paper BUY/SELL simulation for authenticated mapped NSE tokens only. No broker writes.
+
+Verified changes:
+* Risk limits derive from immutable persisted cash account seed, even if .env changes.
+* Legacy unmatched fills replay into the cash ledger ONLY when that table is first created.
+  New unmatched fills do not auto-book cash or hide integrity faults after restart.
+* New authenticated GET /api/cash/integrity reconciles cash movements, fills,
+  FIFO open lots, holdings and reported risk-capital basis without market data.
+* Accounting anomalies block new paper opening orders and broker-tick simulated
+  matching; risk-reducing cancellation stays possible.
+* Cash-Pro dashboard fetches real integrity API and displays verified/blocked status.
+* New regression tests and browser/API acceptance; exact v6.9.1 release identification.
+
+Not claimed: 3,226 currently tradable/quote-covered stocks, exchange-exact
+paper fills, authenticated broker session testing, 455 fully certified controls,
+complete point-in-time financial data, fully calibrated win probabilities or
+profitability. Preserve existing paper account DB across upgrades only with backup.

@@ -1,0 +1,5 @@
+AlphaPulse Quant v6.9.0 — Cash Equity Quant Hybrid — 11 Nov 2026
+Base: v6.8.2; safe Gemini v6.7 pure quant math integrated.
+Local unit/API tests: 226 passing; targeted Chromium UI bridge: 5 clicks, 0 JS errors.
+NO real broker order placement, authenticated 3226-stock feed, L2 partial-fill evidence or claimed profitable alpha.
+See docs/V690_HYBRID_INTEGRATION_AND_REMAINING_GAPS.md

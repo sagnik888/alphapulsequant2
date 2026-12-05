@@ -1,0 +1,2137 @@
+[
+  {
+    "fno_rank": 1,
+    "fno_symbol": "360ONE",
+    "universe_symbol": "360ONE",
+    "alt_symbols": [],
+    "company_name": "360 One WAM",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 2,
+    "fno_symbol": "AARTIIND",
+    "universe_symbol": "AARTIIND",
+    "alt_symbols": [],
+    "company_name": "Aarti Industries",
+    "lot_size": 850,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 3,
+    "fno_symbol": "ABB",
+    "universe_symbol": "ABB",
+    "alt_symbols": [],
+    "company_name": "ABB India",
+    "lot_size": 125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 4,
+    "fno_symbol": "ABBOTINDIA",
+    "universe_symbol": "ABBOTINDIA",
+    "alt_symbols": [],
+    "company_name": "Abbott India",
+    "lot_size": 40,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 5,
+    "fno_symbol": "ABCAPITAL",
+    "universe_symbol": "ABCAPITAL",
+    "alt_symbols": [],
+    "company_name": "Aditya Birla Capital",
+    "lot_size": 3100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 6,
+    "fno_symbol": "ACC",
+    "universe_symbol": "ACC",
+    "alt_symbols": [],
+    "company_name": "ACC Ltd",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 7,
+    "fno_symbol": "ADANIENT",
+    "universe_symbol": "ADANIENT",
+    "alt_symbols": [],
+    "company_name": "Adani Enterprises",
+    "lot_size": 309,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 8,
+    "fno_symbol": "ADANIENSOL",
+    "universe_symbol": "ADANIENSOL",
+    "alt_symbols": [],
+    "company_name": "Adani Energy Solutions",
+    "lot_size": 675,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 9,
+    "fno_symbol": "ADANIGREEN",
+    "universe_symbol": "ADANIGREEN",
+    "alt_symbols": [],
+    "company_name": "Adani Green Energy",
+    "lot_size": 600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 10,
+    "fno_symbol": "ADANIPORTS",
+    "universe_symbol": "ADANIPORTS",
+    "alt_symbols": [],
+    "company_name": "Adani Ports & SEZ",
+    "lot_size": 475,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 11,
+    "fno_symbol": "ADANIPOWER",
+    "universe_symbol": "ADANIPOWER",
+    "alt_symbols": [],
+    "company_name": "Adani Power",
+    "lot_size": 3550,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 12,
+    "fno_symbol": "ALKEM",
+    "universe_symbol": "ALKEM",
+    "alt_symbols": [],
+    "company_name": "Alkem Laboratories",
+    "lot_size": 125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 13,
+    "fno_symbol": "AMBER",
+    "universe_symbol": "AMBER",
+    "alt_symbols": [],
+    "company_name": "Amber Enterprises India",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 14,
+    "fno_symbol": "AMBUJACEM",
+    "universe_symbol": "AMBUJACEM",
+    "alt_symbols": [],
+    "company_name": "Ambuja Cements",
+    "lot_size": 1050,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 15,
+    "fno_symbol": "ANGELONE",
+    "universe_symbol": "ANGELONE",
+    "alt_symbols": [],
+    "company_name": "Angel One",
+    "lot_size": 2500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 16,
+    "fno_symbol": "APLAPOLLO",
+    "universe_symbol": "APLAPOLLO",
+    "alt_symbols": [],
+    "company_name": "APL Apollo Tubes",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 17,
+    "fno_symbol": "APOLLOHOSP",
+    "universe_symbol": "APOLLOHOSP",
+    "alt_symbols": [],
+    "company_name": "Apollo Hospitals",
+    "lot_size": 125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 18,
+    "fno_symbol": "ASHOKLEY",
+    "universe_symbol": "ASHOKLEY",
+    "alt_symbols": [],
+    "company_name": "Ashok Leyland",
+    "lot_size": 5000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 19,
+    "fno_symbol": "ASIANPAINT",
+    "universe_symbol": "ASIANPAINT",
+    "alt_symbols": [],
+    "company_name": "Asian Paints",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 20,
+    "fno_symbol": "ASTRAL",
+    "universe_symbol": "ASTRAL",
+    "alt_symbols": [],
+    "company_name": "Astral Ltd",
+    "lot_size": 425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 21,
+    "fno_symbol": "ATUL",
+    "universe_symbol": "ATUL",
+    "alt_symbols": [],
+    "company_name": "Atul Ltd",
+    "lot_size": 75,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 22,
+    "fno_symbol": "AUBANK",
+    "universe_symbol": "AUBANK",
+    "alt_symbols": [],
+    "company_name": "AU Small Finance Bank",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 23,
+    "fno_symbol": "AUROPHARMA",
+    "universe_symbol": "AUROPHARMA",
+    "alt_symbols": [],
+    "company_name": "Aurobindo Pharma",
+    "lot_size": 550,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 24,
+    "fno_symbol": "AXISBANK",
+    "universe_symbol": "AXISBANK",
+    "alt_symbols": [],
+    "company_name": "Axis Bank",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 25,
+    "fno_symbol": "BAJAJ-AUTO",
+    "universe_symbol": "BAJAJ-AUTO",
+    "alt_symbols": [],
+    "company_name": "Bajaj Auto",
+    "lot_size": 75,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 26,
+    "fno_symbol": "BAJAJFINSV",
+    "universe_symbol": "BAJAJFINSV",
+    "alt_symbols": [],
+    "company_name": "Bajaj Finserv",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 27,
+    "fno_symbol": "BAJAJHLDNG",
+    "universe_symbol": "BAJAJHLDNG",
+    "alt_symbols": [],
+    "company_name": "Bajaj Holdings & Investments",
+    "lot_size": 50,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 28,
+    "fno_symbol": "BAJFINANCE",
+    "universe_symbol": "BAJFINANCE",
+    "alt_symbols": [],
+    "company_name": "Bajaj Finance",
+    "lot_size": 750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 29,
+    "fno_symbol": "BALKRISIND",
+    "universe_symbol": "BALKRISIND",
+    "alt_symbols": [],
+    "company_name": "Balkrishna Industries",
+    "lot_size": 300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 30,
+    "fno_symbol": "BALRAMCHIN",
+    "universe_symbol": "BALRAMCHIN",
+    "alt_symbols": [],
+    "company_name": "Balrampur Chini Mills",
+    "lot_size": 1600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 31,
+    "fno_symbol": "BANDHANBNK",
+    "universe_symbol": "BANDHANBNK",
+    "alt_symbols": [],
+    "company_name": "Bandhan Bank",
+    "lot_size": 3600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 32,
+    "fno_symbol": "BANKBARODA",
+    "universe_symbol": "BANKBARODA",
+    "alt_symbols": [],
+    "company_name": "Bank of Baroda",
+    "lot_size": 2925,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 33,
+    "fno_symbol": "BANKINDIA",
+    "universe_symbol": "BANKINDIA",
+    "alt_symbols": [],
+    "company_name": "Bank of India",
+    "lot_size": 5200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 34,
+    "fno_symbol": "BATAINDIA",
+    "universe_symbol": "BATAINDIA",
+    "alt_symbols": [],
+    "company_name": "Bata India",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 35,
+    "fno_symbol": "BDL",
+    "universe_symbol": "BDL",
+    "alt_symbols": [],
+    "company_name": "Bharat Dynamics Ltd",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 36,
+    "fno_symbol": "BEL",
+    "universe_symbol": "BEL",
+    "alt_symbols": [],
+    "company_name": "Bharat Electronics",
+    "lot_size": 1425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 37,
+    "fno_symbol": "BERGEPAINT",
+    "universe_symbol": "BERGEPAINT",
+    "alt_symbols": [],
+    "company_name": "Berger Paints",
+    "lot_size": 1100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 38,
+    "fno_symbol": "BHARATFORG",
+    "universe_symbol": "BHARATFORG",
+    "alt_symbols": [],
+    "company_name": "Bharat Forge",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 39,
+    "fno_symbol": "BHARTIARTL",
+    "universe_symbol": "BHARTIARTL",
+    "alt_symbols": [],
+    "company_name": "Bharti Airtel",
+    "lot_size": 475,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 40,
+    "fno_symbol": "BHEL",
+    "universe_symbol": "BHEL",
+    "alt_symbols": [],
+    "company_name": "BHEL",
+    "lot_size": 2625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 41,
+    "fno_symbol": "BIOCON",
+    "universe_symbol": "BIOCON",
+    "alt_symbols": [],
+    "company_name": "Biocon",
+    "lot_size": 2500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 42,
+    "fno_symbol": "BLUESTARCO",
+    "universe_symbol": "BLUESTARCO",
+    "alt_symbols": [],
+    "company_name": "Blue Star",
+    "lot_size": 325,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 43,
+    "fno_symbol": "BOSCHLTD",
+    "universe_symbol": "BOSCHLTD",
+    "alt_symbols": [],
+    "company_name": "Bosch Ltd",
+    "lot_size": 25,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 44,
+    "fno_symbol": "BPCL",
+    "universe_symbol": "BPCL",
+    "alt_symbols": [],
+    "company_name": "BPCL",
+    "lot_size": 1975,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 45,
+    "fno_symbol": "BRITANNIA",
+    "universe_symbol": "BRITANNIA",
+    "alt_symbols": [],
+    "company_name": "Britannia Industries",
+    "lot_size": 125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 46,
+    "fno_symbol": "BSE",
+    "universe_symbol": "BSE",
+    "alt_symbols": [],
+    "company_name": "BSE Ltd",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 47,
+    "fno_symbol": "CAMS",
+    "universe_symbol": "CAMS",
+    "alt_symbols": [],
+    "company_name": "CAMS",
+    "lot_size": 750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 48,
+    "fno_symbol": "CANBK",
+    "universe_symbol": "CANBK",
+    "alt_symbols": [],
+    "company_name": "Canara Bank",
+    "lot_size": 6750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 49,
+    "fno_symbol": "CANFINHOME",
+    "universe_symbol": "CANFINHOME",
+    "alt_symbols": [],
+    "company_name": "Can Fin Homes",
+    "lot_size": 975,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 50,
+    "fno_symbol": "CDSL",
+    "universe_symbol": "CDSL",
+    "alt_symbols": [],
+    "company_name": "CDSL",
+    "lot_size": 475,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 51,
+    "fno_symbol": "CESC",
+    "universe_symbol": "CESC",
+    "alt_symbols": [],
+    "company_name": "CESC Ltd",
+    "lot_size": 2925,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 52,
+    "fno_symbol": "CGPOWER",
+    "universe_symbol": "CGPOWER",
+    "alt_symbols": [],
+    "company_name": "CG Power & Industrial",
+    "lot_size": 850,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 53,
+    "fno_symbol": "CHAMBLFERT",
+    "universe_symbol": "CHAMBLFERT",
+    "alt_symbols": [],
+    "company_name": "Chambal Fertilizers",
+    "lot_size": 1500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 54,
+    "fno_symbol": "CHOLAFIN",
+    "universe_symbol": "CHOLAFIN",
+    "alt_symbols": [],
+    "company_name": "Cholamandalam Finance",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 55,
+    "fno_symbol": "CIPLA",
+    "universe_symbol": "CIPLA",
+    "alt_symbols": [],
+    "company_name": "Cipla",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 56,
+    "fno_symbol": "COALINDIA",
+    "universe_symbol": "COALINDIA",
+    "alt_symbols": [],
+    "company_name": "Coal India",
+    "lot_size": 1350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 57,
+    "fno_symbol": "COCHINSHIP",
+    "universe_symbol": "COCHINSHIP",
+    "alt_symbols": [],
+    "company_name": "Cochin Shipyard",
+    "lot_size": 400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 58,
+    "fno_symbol": "COFORGE",
+    "universe_symbol": "COFORGE",
+    "alt_symbols": [],
+    "company_name": "Coforge",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 59,
+    "fno_symbol": "COLPAL",
+    "universe_symbol": "COLPAL",
+    "alt_symbols": [],
+    "company_name": "Colgate Palmolive",
+    "lot_size": 225,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 60,
+    "fno_symbol": "CONCOR",
+    "universe_symbol": "CONCOR",
+    "alt_symbols": [],
+    "company_name": "Container Corp",
+    "lot_size": 1250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 61,
+    "fno_symbol": "COROMANDEL",
+    "universe_symbol": "COROMANDEL",
+    "alt_symbols": [],
+    "company_name": "Coromandel International",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 62,
+    "fno_symbol": "CROMPTON",
+    "universe_symbol": "CROMPTON",
+    "alt_symbols": [],
+    "company_name": "Crompton Greaves Consumer",
+    "lot_size": 1800,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 63,
+    "fno_symbol": "CUMMINSIND",
+    "universe_symbol": "CUMMINSIND",
+    "alt_symbols": [],
+    "company_name": "Cummins India",
+    "lot_size": 200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 64,
+    "fno_symbol": "DABUR",
+    "universe_symbol": "DABUR",
+    "alt_symbols": [],
+    "company_name": "Dabur India",
+    "lot_size": 1250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 65,
+    "fno_symbol": "DALBHARAT",
+    "universe_symbol": "DALBHARAT",
+    "alt_symbols": [],
+    "company_name": "Dalmia Bharat",
+    "lot_size": 325,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 66,
+    "fno_symbol": "DEEPAKNTR",
+    "universe_symbol": "DEEPAKNTR",
+    "alt_symbols": [],
+    "company_name": "Deepak Nitrite",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 67,
+    "fno_symbol": "DELHIVERY",
+    "universe_symbol": "DELHIVERY",
+    "alt_symbols": [],
+    "company_name": "Delhivery",
+    "lot_size": 2075,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 68,
+    "fno_symbol": "DIVISLAB",
+    "universe_symbol": "DIVISLAB",
+    "alt_symbols": [],
+    "company_name": "Divi’s Laboratories",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 69,
+    "fno_symbol": "DIXON",
+    "universe_symbol": "DIXON",
+    "alt_symbols": [],
+    "company_name": "Dixon Technologies",
+    "lot_size": 50,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 70,
+    "fno_symbol": "DLF",
+    "universe_symbol": "DLF",
+    "alt_symbols": [],
+    "company_name": "DLF",
+    "lot_size": 825,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 71,
+    "fno_symbol": "DMART",
+    "universe_symbol": "DMART",
+    "alt_symbols": [],
+    "company_name": "Avenue Supermarts",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 72,
+    "fno_symbol": "DRREDDY",
+    "universe_symbol": "DRREDDY",
+    "alt_symbols": [],
+    "company_name": "Dr. Reddy’s Laboratories",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 73,
+    "fno_symbol": "EICHERMOT",
+    "universe_symbol": "EICHERMOT",
+    "alt_symbols": [],
+    "company_name": "Eicher Motors",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 74,
+    "fno_symbol": "ETERNAL",
+    "universe_symbol": "ETERNAL",
+    "alt_symbols": [],
+    "company_name": "Zomato (rebranded)",
+    "lot_size": 2425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 75,
+    "fno_symbol": "EXIDEIND",
+    "universe_symbol": "EXIDEIND",
+    "alt_symbols": [],
+    "company_name": "Exide Industries",
+    "lot_size": 1800,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 76,
+    "fno_symbol": "FEDERALBNK",
+    "universe_symbol": "FEDERALBNK",
+    "alt_symbols": [],
+    "company_name": "Federal Bank",
+    "lot_size": 5000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 77,
+    "fno_symbol": "FORCEMOT",
+    "universe_symbol": "FORCEMOT",
+    "alt_symbols": [],
+    "company_name": "Force Motors",
+    "lot_size": 25,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 78,
+    "fno_symbol": "FORTIS",
+    "universe_symbol": "FORTIS",
+    "alt_symbols": [],
+    "company_name": "Fortis Healthcare",
+    "lot_size": 775,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 79,
+    "fno_symbol": "GAIL",
+    "universe_symbol": "GAIL",
+    "alt_symbols": [],
+    "company_name": "GAIL India",
+    "lot_size": 3150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 80,
+    "fno_symbol": "GLENMARK",
+    "universe_symbol": "GLENMARK",
+    "alt_symbols": [],
+    "company_name": "Glenmark Pharmaceuticals",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 81,
+    "fno_symbol": "GMRAIRPORT",
+    "universe_symbol": "GMRAIRPORT",
+    "alt_symbols": [],
+    "company_name": "GMR Airports Infrastructure",
+    "lot_size": 6975,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 82,
+    "fno_symbol": "GODFRYPHLP",
+    "universe_symbol": "GODFRYPHLP",
+    "alt_symbols": [],
+    "company_name": "Godfrey Phillips India",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 83,
+    "fno_symbol": "GODREJCP",
+    "universe_symbol": "GODREJCP",
+    "alt_symbols": [],
+    "company_name": "Godrej Consumer Products",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 84,
+    "fno_symbol": "GODREJPROP",
+    "universe_symbol": "GODREJPROP",
+    "alt_symbols": [],
+    "company_name": "Godrej Properties",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 85,
+    "fno_symbol": "GRANULES",
+    "universe_symbol": "GRANULES",
+    "alt_symbols": [],
+    "company_name": "Granules India",
+    "lot_size": 2000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 86,
+    "fno_symbol": "GRASIM",
+    "universe_symbol": "GRASIM",
+    "alt_symbols": [],
+    "company_name": "Grasim Industries",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 87,
+    "fno_symbol": "HAL",
+    "universe_symbol": "HAL",
+    "alt_symbols": [],
+    "company_name": "Hindustan Aeronautics",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 88,
+    "fno_symbol": "HAVELLS",
+    "universe_symbol": "HAVELLS",
+    "alt_symbols": [],
+    "company_name": "Havells India",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 89,
+    "fno_symbol": "HCLTECH",
+    "universe_symbol": "HCLTECH",
+    "alt_symbols": [],
+    "company_name": "HCL Technologies",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 90,
+    "fno_symbol": "HDFCAMC",
+    "universe_symbol": "HDFCAMC",
+    "alt_symbols": [],
+    "company_name": "HDFC AMC",
+    "lot_size": 300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 91,
+    "fno_symbol": "HDFCBANK",
+    "universe_symbol": "HDFCBANK",
+    "alt_symbols": [],
+    "company_name": "HDFC Bank",
+    "lot_size": 550,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 92,
+    "fno_symbol": "HDFCLIFE",
+    "universe_symbol": "HDFCLIFE",
+    "alt_symbols": [],
+    "company_name": "HDFC Life Insurance",
+    "lot_size": 1100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 93,
+    "fno_symbol": "HEROMOTOCO",
+    "universe_symbol": "HEROMOTOCO",
+    "alt_symbols": [],
+    "company_name": "Hero MotoCorp",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 94,
+    "fno_symbol": "HINDALCO",
+    "universe_symbol": "HINDALCO",
+    "alt_symbols": [],
+    "company_name": "Hindalco Industries",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 95,
+    "fno_symbol": "HINDPETRO",
+    "universe_symbol": "HINDPETRO",
+    "alt_symbols": [],
+    "company_name": "HPCL",
+    "lot_size": 2025,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 96,
+    "fno_symbol": "HINDUNILVR",
+    "universe_symbol": "HINDUNILVR",
+    "alt_symbols": [],
+    "company_name": "Hindustan Unilever",
+    "lot_size": 300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 97,
+    "fno_symbol": "HINDZINC",
+    "universe_symbol": "HINDZINC",
+    "alt_symbols": [],
+    "company_name": "Hindustan Zinc",
+    "lot_size": 1225,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 98,
+    "fno_symbol": "HUDCO",
+    "universe_symbol": "HUDCO",
+    "alt_symbols": [],
+    "company_name": "HUDCO",
+    "lot_size": 2775,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 99,
+    "fno_symbol": "HYUNDAI",
+    "universe_symbol": "HYUNDAI",
+    "alt_symbols": [],
+    "company_name": "Hyundai Motor India",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 100,
+    "fno_symbol": "ICICIBANK",
+    "universe_symbol": "ICICIBANK",
+    "alt_symbols": [],
+    "company_name": "ICICI Bank",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 101,
+    "fno_symbol": "ICICIGI",
+    "universe_symbol": "ICICIGI",
+    "alt_symbols": [],
+    "company_name": "ICICI Lombard GIC",
+    "lot_size": 325,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 102,
+    "fno_symbol": "ICICIPRULI",
+    "universe_symbol": "ICICIPRULI",
+    "alt_symbols": [],
+    "company_name": "ICICI Pru Life Insurance",
+    "lot_size": 925,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 103,
+    "fno_symbol": "IDEA",
+    "universe_symbol": "IDEA",
+    "alt_symbols": [],
+    "company_name": "Vodafone Idea",
+    "lot_size": 71475,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 104,
+    "fno_symbol": "IDFCFIRSTB",
+    "universe_symbol": "IDFCFIRSTB",
+    "alt_symbols": [],
+    "company_name": "IDFC First Bank",
+    "lot_size": 9275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 105,
+    "fno_symbol": "IEX",
+    "universe_symbol": "IEX",
+    "alt_symbols": [],
+    "company_name": "Indian Energy Exchange",
+    "lot_size": 3750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 106,
+    "fno_symbol": "IGL",
+    "universe_symbol": "IGL",
+    "alt_symbols": [],
+    "company_name": "Indraprastha Gas",
+    "lot_size": 1375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 107,
+    "fno_symbol": "INDHOTEL",
+    "universe_symbol": "INDHOTEL",
+    "alt_symbols": [],
+    "company_name": "Indian Hotels Co",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 108,
+    "fno_symbol": "INDIAMART",
+    "universe_symbol": "INDIAMART",
+    "alt_symbols": [],
+    "company_name": "Indiamart Intermesh",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 109,
+    "fno_symbol": "INDIANB",
+    "universe_symbol": "INDIANB",
+    "alt_symbols": [],
+    "company_name": "Indian Bank",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 110,
+    "fno_symbol": "INDIGO",
+    "universe_symbol": "INDIGO",
+    "alt_symbols": [],
+    "company_name": "InterGlobe Aviation",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 111,
+    "fno_symbol": "INDUSINDBK",
+    "universe_symbol": "INDUSINDBK",
+    "alt_symbols": [],
+    "company_name": "IndusInd Bank",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 112,
+    "fno_symbol": "INDUSTOWER",
+    "universe_symbol": "INDUSTOWER",
+    "alt_symbols": [],
+    "company_name": "Indus Towers",
+    "lot_size": 1700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 113,
+    "fno_symbol": "INFY",
+    "universe_symbol": "INFY",
+    "alt_symbols": [],
+    "company_name": "Infosys",
+    "lot_size": 400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 114,
+    "fno_symbol": "INOXWIND",
+    "universe_symbol": "INOXWIND",
+    "alt_symbols": [],
+    "company_name": "Inox Wind",
+    "lot_size": 3575,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 115,
+    "fno_symbol": "IOC",
+    "universe_symbol": "IOC",
+    "alt_symbols": [],
+    "company_name": "Indian Oil Corporation",
+    "lot_size": 4875,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 116,
+    "fno_symbol": "IPCALAB",
+    "universe_symbol": "IPCALAB",
+    "alt_symbols": [],
+    "company_name": "IPCA Laboratories",
+    "lot_size": 650,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 117,
+    "fno_symbol": "IRCTC",
+    "universe_symbol": "IRCTC",
+    "alt_symbols": [],
+    "company_name": "IRCTC",
+    "lot_size": 875,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 118,
+    "fno_symbol": "IREDA",
+    "universe_symbol": "IREDA",
+    "alt_symbols": [],
+    "company_name": "IREDA",
+    "lot_size": 3450,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 119,
+    "fno_symbol": "IRFC",
+    "universe_symbol": "IRFC",
+    "alt_symbols": [],
+    "company_name": "IRFC",
+    "lot_size": 4250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 120,
+    "fno_symbol": "ITC",
+    "universe_symbol": "ITC",
+    "alt_symbols": [],
+    "company_name": "ITC Ltd",
+    "lot_size": 1600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 121,
+    "fno_symbol": "JIOFIN",
+    "universe_symbol": "JIOFIN",
+    "alt_symbols": [],
+    "company_name": "Jio Financial Services",
+    "lot_size": 2350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 122,
+    "fno_symbol": "JINDALSTEL",
+    "universe_symbol": "JINDALSTEL",
+    "alt_symbols": [],
+    "company_name": "Jindal Steel & Power",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 123,
+    "fno_symbol": "JSL",
+    "universe_symbol": "JSL",
+    "alt_symbols": [],
+    "company_name": "Jindal Stainless",
+    "lot_size": 775,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 124,
+    "fno_symbol": "JSWENERGY",
+    "universe_symbol": "JSWENERGY",
+    "alt_symbols": [],
+    "company_name": "JSW Energy",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 125,
+    "fno_symbol": "JSWSTEEL",
+    "universe_symbol": "JSWSTEEL",
+    "alt_symbols": [],
+    "company_name": "JSW Steel",
+    "lot_size": 675,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 126,
+    "fno_symbol": "JUBLFOOD",
+    "universe_symbol": "JUBLFOOD",
+    "alt_symbols": [],
+    "company_name": "Jubilant Foodworks",
+    "lot_size": 1250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 127,
+    "fno_symbol": "KALYANKJIL",
+    "universe_symbol": "KALYANKJIL",
+    "alt_symbols": [],
+    "company_name": "Kalyan Jewellers India",
+    "lot_size": 1175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 128,
+    "fno_symbol": "KAYNES",
+    "universe_symbol": "KAYNES",
+    "alt_symbols": [],
+    "company_name": "Kaynes Technology India",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 129,
+    "fno_symbol": "KEI",
+    "universe_symbol": "KEI",
+    "alt_symbols": [],
+    "company_name": "KEI Industries",
+    "lot_size": 175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 130,
+    "fno_symbol": "KFINTECH",
+    "universe_symbol": "KFINTECH",
+    "alt_symbols": [],
+    "company_name": "KFin Technologies",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 131,
+    "fno_symbol": "KOTAKBANK",
+    "universe_symbol": "KOTAKBANK",
+    "alt_symbols": [],
+    "company_name": "Kotak Mahindra Bank",
+    "lot_size": 2000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 132,
+    "fno_symbol": "KPITTECH",
+    "universe_symbol": "KPITTECH",
+    "alt_symbols": [],
+    "company_name": "KPIT Technologies",
+    "lot_size": 425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 133,
+    "fno_symbol": "LALPATHLAB",
+    "universe_symbol": "LALPATHLAB",
+    "alt_symbols": [],
+    "company_name": "Dr. Lal Pathlabs",
+    "lot_size": 250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 134,
+    "fno_symbol": "LAURUSLABS",
+    "universe_symbol": "LAURUSLABS",
+    "alt_symbols": [],
+    "company_name": "Laurus Labs",
+    "lot_size": 850,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 135,
+    "fno_symbol": "LICHSGFIN",
+    "universe_symbol": "LICHSGFIN",
+    "alt_symbols": [],
+    "company_name": "LIC Housing Finance",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 136,
+    "fno_symbol": "LICI",
+    "universe_symbol": "LICI",
+    "alt_symbols": [],
+    "company_name": "LIC of India",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 137,
+    "fno_symbol": "LODHA",
+    "universe_symbol": "LODHA",
+    "alt_symbols": [],
+    "company_name": "Macrotech Developers",
+    "lot_size": 450,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 138,
+    "fno_symbol": "LT",
+    "universe_symbol": "LT",
+    "alt_symbols": [],
+    "company_name": "Larsen & Toubro",
+    "lot_size": 175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 139,
+    "fno_symbol": "LTF",
+    "universe_symbol": "LTF",
+    "alt_symbols": [],
+    "company_name": "L&T Finance",
+    "lot_size": 2250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 140,
+    "fno_symbol": "LTM",
+    "universe_symbol": "LTM",
+    "alt_symbols": [],
+    "company_name": "L&T Infotech Mindtree",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 141,
+    "fno_symbol": "LTTS",
+    "universe_symbol": "LTTS",
+    "alt_symbols": [],
+    "company_name": "L&T Technology Services",
+    "lot_size": 200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 142,
+    "fno_symbol": "LUPIN",
+    "universe_symbol": "LUPIN",
+    "alt_symbols": [],
+    "company_name": "Lupin",
+    "lot_size": 425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 143,
+    "fno_symbol": "M&M",
+    "universe_symbol": "M&M",
+    "alt_symbols": [],
+    "company_name": "Mahindra & Mahindra",
+    "lot_size": 200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 144,
+    "fno_symbol": "MANKIND",
+    "universe_symbol": "MANKIND",
+    "alt_symbols": [],
+    "company_name": "Mankind Pharma",
+    "lot_size": 225,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 145,
+    "fno_symbol": "MANAPPURAM",
+    "universe_symbol": "MANAPPURAM",
+    "alt_symbols": [],
+    "company_name": "Manappuram Finance",
+    "lot_size": 3000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 146,
+    "fno_symbol": "MARICO",
+    "universe_symbol": "MARICO",
+    "alt_symbols": [],
+    "company_name": "Marico",
+    "lot_size": 1200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 147,
+    "fno_symbol": "MARUTI",
+    "universe_symbol": "MARUTI",
+    "alt_symbols": [],
+    "company_name": "Maruti Suzuki",
+    "lot_size": 50,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 148,
+    "fno_symbol": "MAXHEALTH",
+    "universe_symbol": "MAXHEALTH",
+    "alt_symbols": [],
+    "company_name": "Max Healthcare Institute",
+    "lot_size": 525,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 149,
+    "fno_symbol": "MAZDOCK",
+    "universe_symbol": "MAZDOCK",
+    "alt_symbols": [],
+    "company_name": "Mazagon Dock Shipbuilders",
+    "lot_size": 200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 150,
+    "fno_symbol": "MCX",
+    "universe_symbol": "MCX",
+    "alt_symbols": [],
+    "company_name": "MCX",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 151,
+    "fno_symbol": "MFSL",
+    "universe_symbol": "MFSL",
+    "alt_symbols": [],
+    "company_name": "Max Financial Services",
+    "lot_size": 400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 152,
+    "fno_symbol": "MOTHERSON",
+    "universe_symbol": "MOTHERSON",
+    "alt_symbols": [],
+    "company_name": "Samvardhana Motherson",
+    "lot_size": 6150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 153,
+    "fno_symbol": "MOTILALOFS",
+    "universe_symbol": "MOTILALOFS",
+    "alt_symbols": [],
+    "company_name": "Motilal Oswal Fin Services",
+    "lot_size": 775,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 154,
+    "fno_symbol": "MPHASIS",
+    "universe_symbol": "MPHASIS",
+    "alt_symbols": [],
+    "company_name": "Mphasis",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 155,
+    "fno_symbol": "MRF",
+    "universe_symbol": "MRF",
+    "alt_symbols": [],
+    "company_name": "MRF",
+    "lot_size": 10,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 156,
+    "fno_symbol": "MUTHOOTFIN",
+    "universe_symbol": "MUTHOOTFIN",
+    "alt_symbols": [],
+    "company_name": "Muthoot Finance",
+    "lot_size": 275,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 157,
+    "fno_symbol": "NAM-INDIA",
+    "universe_symbol": "NAM-INDIA",
+    "alt_symbols": [],
+    "company_name": "Nippon Life India AMC",
+    "lot_size": 625,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 158,
+    "fno_symbol": "NATIONALUM",
+    "universe_symbol": "NATIONALUM",
+    "alt_symbols": [],
+    "company_name": "NALCO",
+    "lot_size": 3750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 159,
+    "fno_symbol": "NAUKRI",
+    "universe_symbol": "NAUKRI",
+    "alt_symbols": [],
+    "company_name": "Info Edge (India)",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 160,
+    "fno_symbol": "NBCC",
+    "universe_symbol": "NBCC",
+    "alt_symbols": [],
+    "company_name": "NBCC",
+    "lot_size": 6500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 161,
+    "fno_symbol": "NCC",
+    "universe_symbol": "NCC",
+    "alt_symbols": [],
+    "company_name": "NCC Ltd",
+    "lot_size": 1775,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 162,
+    "fno_symbol": "NESTLEIND",
+    "universe_symbol": "NESTLEIND",
+    "alt_symbols": [],
+    "company_name": "Nestle India",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 163,
+    "fno_symbol": "NHPC",
+    "universe_symbol": "NHPC",
+    "alt_symbols": [],
+    "company_name": "NHPC",
+    "lot_size": 6400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 164,
+    "fno_symbol": "NMDC",
+    "universe_symbol": "NMDC",
+    "alt_symbols": [],
+    "company_name": "NMDC",
+    "lot_size": 6750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 165,
+    "fno_symbol": "NTPC",
+    "universe_symbol": "NTPC",
+    "alt_symbols": [],
+    "company_name": "NTPC",
+    "lot_size": 1500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 166,
+    "fno_symbol": "NUVAMA",
+    "universe_symbol": "NUVAMA",
+    "alt_symbols": [],
+    "company_name": "Nuvama Wealth Management",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 167,
+    "fno_symbol": "NYKAA",
+    "universe_symbol": "NYKAA",
+    "alt_symbols": [],
+    "company_name": "FSN E-Commerce (Nykaa)",
+    "lot_size": 3125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 168,
+    "fno_symbol": "OBEROIRLTY",
+    "universe_symbol": "OBEROIRLTY",
+    "alt_symbols": [],
+    "company_name": "Oberoi Realty",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 169,
+    "fno_symbol": "OFSS",
+    "universe_symbol": "OFSS",
+    "alt_symbols": [],
+    "company_name": "Oracle Financial Services",
+    "lot_size": 75,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 170,
+    "fno_symbol": "OIL",
+    "universe_symbol": "OIL",
+    "alt_symbols": [],
+    "company_name": "Oil India",
+    "lot_size": 1400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 171,
+    "fno_symbol": "ONGC",
+    "universe_symbol": "ONGC",
+    "alt_symbols": [],
+    "company_name": "ONGC",
+    "lot_size": 2250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 172,
+    "fno_symbol": "PAGEIND",
+    "universe_symbol": "PAGEIND",
+    "alt_symbols": [],
+    "company_name": "Page Industries",
+    "lot_size": 15,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 173,
+    "fno_symbol": "PATANJALI",
+    "universe_symbol": "PATANJALI",
+    "alt_symbols": [],
+    "company_name": "Patanjali Foods",
+    "lot_size": 900,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 174,
+    "fno_symbol": "PAYTM",
+    "universe_symbol": "PAYTM",
+    "alt_symbols": [],
+    "company_name": "One97 Communications",
+    "lot_size": 725,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 175,
+    "fno_symbol": "PEL",
+    "universe_symbol": "PIRAMALFIN",
+    "alt_symbols": [],
+    "company_name": "Piramal Enterprises",
+    "lot_size": 275,
+    "mapping_note": "Merged/Renamed to PIRAMALFIN"
+  },
+  {
+    "fno_rank": 176,
+    "fno_symbol": "PERSISTENT",
+    "universe_symbol": "PERSISTENT",
+    "alt_symbols": [],
+    "company_name": "Persistent Systems",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 177,
+    "fno_symbol": "PETRONET",
+    "universe_symbol": "PETRONET",
+    "alt_symbols": [],
+    "company_name": "Petronet LNG",
+    "lot_size": 1900,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 178,
+    "fno_symbol": "PFC",
+    "universe_symbol": "PFC",
+    "alt_symbols": [],
+    "company_name": "Power Finance Corp",
+    "lot_size": 1300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 179,
+    "fno_symbol": "PGEL",
+    "universe_symbol": "PGEL",
+    "alt_symbols": [],
+    "company_name": "PG Electroplast",
+    "lot_size": 950,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 180,
+    "fno_symbol": "PHOENIXLTD",
+    "universe_symbol": "PHOENIXLTD",
+    "alt_symbols": [],
+    "company_name": "Phoenix Mills",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 181,
+    "fno_symbol": "PIDILITIND",
+    "universe_symbol": "PIDILITIND",
+    "alt_symbols": [],
+    "company_name": "Pidilite Industries",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 182,
+    "fno_symbol": "PIIND",
+    "universe_symbol": "PIIND",
+    "alt_symbols": [],
+    "company_name": "PI Industries",
+    "lot_size": 175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 183,
+    "fno_symbol": "PNB",
+    "universe_symbol": "PNB",
+    "alt_symbols": [],
+    "company_name": "Punjab National Bank",
+    "lot_size": 8000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 184,
+    "fno_symbol": "PNBHOUSING",
+    "universe_symbol": "PNBHOUSING",
+    "alt_symbols": [],
+    "company_name": "PNB Housing Finance",
+    "lot_size": 650,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 185,
+    "fno_symbol": "POLICYBZR",
+    "universe_symbol": "POLICYBZR",
+    "alt_symbols": [],
+    "company_name": "PB Fintech",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 186,
+    "fno_symbol": "POLYCAB",
+    "universe_symbol": "POLYCAB",
+    "alt_symbols": [],
+    "company_name": "Polycab India",
+    "lot_size": 125,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 187,
+    "fno_symbol": "POONAWALLA",
+    "universe_symbol": "POONAWALLA",
+    "alt_symbols": [],
+    "company_name": "Poonawalla Fincorp",
+    "lot_size": 1450,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 188,
+    "fno_symbol": "POWERGRID",
+    "universe_symbol": "POWERGRID",
+    "alt_symbols": [],
+    "company_name": "Power Grid Corp",
+    "lot_size": 1900,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 189,
+    "fno_symbol": "POWERINDIA",
+    "universe_symbol": "POWERINDIA",
+    "alt_symbols": [],
+    "company_name": "Hitachi Energy India",
+    "lot_size": 50,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 190,
+    "fno_symbol": "PREMIERENE",
+    "universe_symbol": "PREMIERENE",
+    "alt_symbols": [],
+    "company_name": "Premier Energies",
+    "lot_size": 575,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 191,
+    "fno_symbol": "PRESTIGE",
+    "universe_symbol": "PRESTIGE",
+    "alt_symbols": [],
+    "company_name": "Prestige Estates",
+    "lot_size": 450,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 192,
+    "fno_symbol": "RBLBANK",
+    "universe_symbol": "RBLBANK",
+    "alt_symbols": [],
+    "company_name": "RBL Bank",
+    "lot_size": 3175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 193,
+    "fno_symbol": "RECLTD",
+    "universe_symbol": "RECLTD",
+    "alt_symbols": [],
+    "company_name": "REC Ltd",
+    "lot_size": 1400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 194,
+    "fno_symbol": "RELIANCE",
+    "universe_symbol": "RELIANCE",
+    "alt_symbols": [],
+    "company_name": "Reliance Industries",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 195,
+    "fno_symbol": "RVNL",
+    "universe_symbol": "RVNL",
+    "alt_symbols": [],
+    "company_name": "Rail Vikas Nigam",
+    "lot_size": 1525,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 196,
+    "fno_symbol": "SAIL",
+    "universe_symbol": "SAIL",
+    "alt_symbols": [],
+    "company_name": "SAIL",
+    "lot_size": 4700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 197,
+    "fno_symbol": "SAMMAANCAP",
+    "universe_symbol": "SAMMAANCAP",
+    "alt_symbols": [],
+    "company_name": "Sammaan Capital",
+    "lot_size": 4300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 198,
+    "fno_symbol": "SBICARD",
+    "universe_symbol": "SBICARD",
+    "alt_symbols": [],
+    "company_name": "SBI Cards",
+    "lot_size": 800,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 199,
+    "fno_symbol": "SBILIFE",
+    "universe_symbol": "SBILIFE",
+    "alt_symbols": [],
+    "company_name": "SBI Life Insurance",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 200,
+    "fno_symbol": "SBIN",
+    "universe_symbol": "SBIN",
+    "alt_symbols": [],
+    "company_name": "State Bank of India",
+    "lot_size": 750,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 201,
+    "fno_symbol": "SHREECEM",
+    "universe_symbol": "SHREECEM",
+    "alt_symbols": [],
+    "company_name": "Shree Cement",
+    "lot_size": 25,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 202,
+    "fno_symbol": "SHRIRAMFIN",
+    "universe_symbol": "SHRIRAMFIN",
+    "alt_symbols": [],
+    "company_name": "Shriram Finance",
+    "lot_size": 825,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 203,
+    "fno_symbol": "SIEMENS",
+    "universe_symbol": "SIEMENS",
+    "alt_symbols": [],
+    "company_name": "Siemens India",
+    "lot_size": 175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 204,
+    "fno_symbol": "SJVN",
+    "universe_symbol": "SJVN",
+    "alt_symbols": [],
+    "company_name": "SJVN Ltd",
+    "lot_size": 4725,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 205,
+    "fno_symbol": "SOLARINDS",
+    "universe_symbol": "SOLARINDS",
+    "alt_symbols": [],
+    "company_name": "Solar Industries",
+    "lot_size": 50,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 206,
+    "fno_symbol": "SONACOMS",
+    "universe_symbol": "SONACOMS",
+    "alt_symbols": [],
+    "company_name": "Sona BLW Precision",
+    "lot_size": 1225,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 207,
+    "fno_symbol": "SRF",
+    "universe_symbol": "SRF",
+    "alt_symbols": [],
+    "company_name": "SRF Ltd",
+    "lot_size": 200,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 208,
+    "fno_symbol": "SUNPHARMA",
+    "universe_symbol": "SUNPHARMA",
+    "alt_symbols": [],
+    "company_name": "Sun Pharma",
+    "lot_size": 350,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 209,
+    "fno_symbol": "SUPREMEIND",
+    "universe_symbol": "SUPREMEIND",
+    "alt_symbols": [],
+    "company_name": "Supreme Industries",
+    "lot_size": 175,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 210,
+    "fno_symbol": "SUZLON",
+    "universe_symbol": "SUZLON",
+    "alt_symbols": [],
+    "company_name": "Suzlon Energy",
+    "lot_size": 9025,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 211,
+    "fno_symbol": "SWIGGY",
+    "universe_symbol": "SWIGGY",
+    "alt_symbols": [],
+    "company_name": "Swiggy",
+    "lot_size": 1300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 212,
+    "fno_symbol": "TATACHEM",
+    "universe_symbol": "TATACHEM",
+    "alt_symbols": [],
+    "company_name": "Tata Chemicals",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 213,
+    "fno_symbol": "TATACONSUM",
+    "universe_symbol": "TATACONSUM",
+    "alt_symbols": [],
+    "company_name": "Tata Consumer Products",
+    "lot_size": 550,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 214,
+    "fno_symbol": "TATAELXSI",
+    "universe_symbol": "TATAELXSI",
+    "alt_symbols": [],
+    "company_name": "Tata Elxsi",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 215,
+    "fno_symbol": "TATAMOTORS",
+    "universe_symbol": "TMPV",
+    "alt_symbols": [
+      "TMCV"
+    ],
+    "company_name": "Tata Motors",
+    "lot_size": 1425,
+    "mapping_note": "Demerged into TMPV (PV) & TMCV (CV)"
+  },
+  {
+    "fno_rank": 216,
+    "fno_symbol": "TATAPOWER",
+    "universe_symbol": "TATAPOWER",
+    "alt_symbols": [],
+    "company_name": "Tata Power",
+    "lot_size": 1450,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 217,
+    "fno_symbol": "TATASTEEL",
+    "universe_symbol": "TATASTEEL",
+    "alt_symbols": [],
+    "company_name": "Tata Steel",
+    "lot_size": 4250,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 218,
+    "fno_symbol": "TCS",
+    "universe_symbol": "TCS",
+    "alt_symbols": [],
+    "company_name": "Tata Consultancy Services",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 219,
+    "fno_symbol": "TECHM",
+    "universe_symbol": "TECHM",
+    "alt_symbols": [],
+    "company_name": "Tech Mahindra",
+    "lot_size": 600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 220,
+    "fno_symbol": "TIINDIA",
+    "universe_symbol": "TIINDIA",
+    "alt_symbols": [],
+    "company_name": "Tube Investments of India",
+    "lot_size": 150,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 221,
+    "fno_symbol": "TITAN",
+    "universe_symbol": "TITAN",
+    "alt_symbols": [],
+    "company_name": "Titan Company",
+    "lot_size": 375,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 222,
+    "fno_symbol": "TORNTPHARM",
+    "universe_symbol": "TORNTPHARM",
+    "alt_symbols": [],
+    "company_name": "Torrent Pharmaceuticals",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 223,
+    "fno_symbol": "TORNTPOWER",
+    "universe_symbol": "TORNTPOWER",
+    "alt_symbols": [],
+    "company_name": "Torrent Power",
+    "lot_size": 1500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 224,
+    "fno_symbol": "TRENT",
+    "universe_symbol": "TRENT",
+    "alt_symbols": [],
+    "company_name": "Trent Ltd",
+    "lot_size": 725,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 225,
+    "fno_symbol": "TVSMOTOR",
+    "universe_symbol": "TVSMOTOR",
+    "alt_symbols": [],
+    "company_name": "TVS Motor",
+    "lot_size": 700,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 226,
+    "fno_symbol": "UBL",
+    "universe_symbol": "UBL",
+    "alt_symbols": [],
+    "company_name": "United Breweries",
+    "lot_size": 400,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 227,
+    "fno_symbol": "ULTRACEMCO",
+    "universe_symbol": "ULTRACEMCO",
+    "alt_symbols": [],
+    "company_name": "UltraTech Cement",
+    "lot_size": 100,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 228,
+    "fno_symbol": "UNIONBANK",
+    "universe_symbol": "UNIONBANK",
+    "alt_symbols": [],
+    "company_name": "Union Bank of India",
+    "lot_size": 4425,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 229,
+    "fno_symbol": "UPL",
+    "universe_symbol": "UPL",
+    "alt_symbols": [],
+    "company_name": "UPL Ltd",
+    "lot_size": 1300,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 230,
+    "fno_symbol": "VBL",
+    "universe_symbol": "VBL",
+    "alt_symbols": [],
+    "company_name": "Varun Beverages",
+    "lot_size": 875,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 231,
+    "fno_symbol": "VEDL",
+    "universe_symbol": "VEDL",
+    "alt_symbols": [],
+    "company_name": "Vedanta",
+    "lot_size": 1550,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 232,
+    "fno_symbol": "VISHALMART",
+    "universe_symbol": "VMM",
+    "alt_symbols": [],
+    "company_name": "Vishal Mega Mart",
+    "lot_size": 4850,
+    "mapping_note": "NSE symbol VMM"
+  },
+  {
+    "fno_rank": 233,
+    "fno_symbol": "VOLTAS",
+    "universe_symbol": "VOLTAS",
+    "alt_symbols": [],
+    "company_name": "Voltas",
+    "lot_size": 500,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 234,
+    "fno_symbol": "WIPRO",
+    "universe_symbol": "WIPRO",
+    "alt_symbols": [],
+    "company_name": "Wipro",
+    "lot_size": 1000,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 235,
+    "fno_symbol": "YESBANK",
+    "universe_symbol": "YESBANK",
+    "alt_symbols": [],
+    "company_name": "Yes Bank",
+    "lot_size": 2600,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 236,
+    "fno_symbol": "ZYDUSLIFE",
+    "universe_symbol": "ZYDUSLIFE",
+    "alt_symbols": [],
+    "company_name": "Zydus Lifesciences",
+    "lot_size": 1800,
+    "mapping_note": ""
+  },
+  {
+    "fno_rank": 237,
+    "fno_symbol": "WAAREE",
+    "universe_symbol": "WAAREEENER",
+    "alt_symbols": [],
+    "company_name": "Waaree Energies",
+    "lot_size": 175,
+    "mapping_note": "NSE symbol WAAREEENER"
+  }
+]

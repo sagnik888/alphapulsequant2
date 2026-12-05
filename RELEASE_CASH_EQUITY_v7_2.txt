@@ -1,0 +1,3 @@
+AlphaPulse Quant v7.2.0 CASH EQUITY STRATEGY/CHART/RESEARCH FIXES
+Research and authenticated-source conditional PAPER ONLY. NO live broker orders.
+See docs/V720_STRATEGY_CHART_REAUDIT.md.

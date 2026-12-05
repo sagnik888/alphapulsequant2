@@ -1,0 +1,6 @@
+AlphaPulse Quant v7.2.17 — Unified Master + Macro/Flows Resilience
+Base: v7.2.15 Unified Master Full System (NOT the smaller Macro/Flows branch).
+Preserves Equity Cash Pro, 8.4 MB historical SQLite cache, 6 legacy integration test files and full dashboard.
+Merges resilient Macro/Flows parsing, provider token fallback, duplicate and sparse-data detection,
+background refresh readiness/diagnostics, protects privileged account APIs, and preserves IST date logic.
+Broker-live orders remain uncertified and disabled.

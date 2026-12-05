@@ -1,0 +1,7 @@
+ALPHAPULSE QUANT v7.2.15 — MACRO/FLOWS RECOVERY
+Full Pro terminal retained, source validation and guarded-paper architecture maintained.
+Upstox broker-first NSE cash FII/DII with INR→crore conversion + NSE fallback.
+Macro partial observed factor sensitivity only when a verified market factor exists; never actionable.
+Asynchronous refresh jobs protected from double-start races; truthful source results.
+Windows launcher and browser version checks updated.
+No credentials, synthetic market observations, or certified live order execution.

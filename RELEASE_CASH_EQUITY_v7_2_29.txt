@@ -1,0 +1,10 @@
+AlphaPulse Quant v7.2.29 — Integrity-Preserving Research Hybrid
+Base: audited v7.2.27; selective donor: branch labelled v7.2.28 (actual runtime 7.2.23).
+- Backtest institutional ratios, monthly NAV return matrix, searchable trade ledger, bundled ORB diagnostic viewer.
+- Cached S1/S2 historical multi-symbol analysis with explicit missing-cache and non-portfolio-return disclosures.
+- Operator FII/DII CSV validation/preview without unauthorized current institutional-flow promotion.
+- MCX domestic value-chain scenario overlay; accurate non-executable FX-converted reference labelling.
+- FRED reference endpoints with optional opt-in DEXINUS FX-only fallback; no energy spot/futures mixing.
+- Observed Macro-to-stock projection requires synchronized, qualified dated cross-factor observation.
+- Read-only broker/source acceptance script. One Windows startup; LIVE OMS LOCKED.
+Not independently certified: all live feeds, source origin of operator CSV, broker session, real fill execution, alpha.

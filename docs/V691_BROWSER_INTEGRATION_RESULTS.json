@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "browser_js_exceptions": [],
+  "cases": [
+    {
+      "control": "cashpro-refresh",
+      "status": "PAPER CASH \u00b7 NO HOLDINGS"
+    },
+    {
+      "control": "cashuniv-refresh",
+      "status": "3226 matching of 3226 historical company rows \u00b7 page 1 / 65. No current NSE/BSE eligibility, live feed, indicator warmup or paper readiness is implied."
+    },
+    {
+      "control": "cashuniv-search",
+      "status": "7 matching of 3226 historical company rows \u00b7 page 1 / 1. No current NSE/BSE eligibility, live feed, indicator warmup or paper readiness is implied."
+    },
+    {
+      "control": "cashuniv-status",
+      "status": "2065 matching of 3226 historical company rows \u00b7 page 1 / 42. No current NSE/BSE eligibility, live feed, indicator warmup or paper readiness is implied."
+    },
+    {
+      "control": "cashsnapshot-run",
+      "status": "0 qualified of 0 imported symbols \u00b7 0 excluded \u00b7 0 source-date conflicts \u00b7 displayed 0 \u00b7 NOT LIVE-TRADEABLE"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "COMPUTED \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "dsr"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "COMPUTED \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "pbo"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "COMPUTED \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "triple-barrier"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "COMPUTED \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "reverse-dcf"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "SCENARIO_ONLY \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "liquidity-impact"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "SCENARIO_ONLY \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "wilson-risk"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "DESCRIPTIVE_MONITOR \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "cusum-drift"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "SUPPLIED_SERIES_COMPARISON \u00b7 Research-only; values are not independently data-source certified.",
+      "method": "independent-benchmarks"
+    },
+    {
+      "control": "cashhybrid-run",
+      "status": "Cannot evaluate: Invalid JSON; please check the data format."
+    },
+    {
+      "control": "cashhybrid-readiness",
+      "status": "Coverage read from backend; UNVERIFIED gaps remain explicit."
+    }
+  ],
+  "controls_tested": 15,
+  "quant_methods_run": [
+    "dsr",
+    "pbo",
+    "triple-barrier",
+    "reverse-dcf",
+    "liquidity-impact",
+    "wilson-risk",
+    "cusum-drift",
+    "independent-benchmarks"
+  ],
+  "requests_sample": [
+    "/api/cash/overview",
+    "/api/cash/ledger?limit=70",
+    "/api/cash/integrity",
+    "/api/equity/universe/readiness?search=&status=&category=&financial=all&page=1&page_size=50",
+    "/api/equity/universe/readiness?search=RELIANCE&status=&category=&financial=all&page=1&page_size=50",
+    "/api/equity/universe/readiness?search=&status=&category=&financial=all&page=1&page_size=50",
+    "/api/equity/universe/readiness?search=&status=BUNDLED_NSE_EQ_MATCH&category=&financial=all&page=1&page_size=50",
+    "/api/equity/screener/snapshot-rank?asof=2026-11-11&style=quality&limit=100",
+    "/api/equity/quant/dsr",
+    "/api/equity/quant/pbo",
+    "/api/equity/quant/triple-barrier",
+    "/api/equity/quant/reverse-dcf",
+    "/api/equity/quant/liquidity-impact",
+    "/api/equity/quant/wilson-risk",
+    "/api/equity/quant/cusum-drift",
+    "/api/equity/quant/independent-benchmarks",
+    "/api/equity/quant/status"
+  ],
+  "dom_controls": 455,
+  "ready_reference_universe": 3226,
+  "paper_token_map_count": 13,
+  "remaining_not_certified": "Other controls and production Windows/browser feeds not acceptance tested"
+}

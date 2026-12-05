@@ -1,0 +1,248 @@
+{
+  "results": [
+    {
+      "control": "cashpro-refresh",
+      "output": "PAPER CASH \u00b7 NO HOLDINGS"
+    },
+    {
+      "control": "cashlab-refresh-performance",
+      "output": "0 closed paper sells \u00b7 0 stored full-source NAV marks \u00b7 0 lot issues \u00b7 No real fills, market depth, partial fills or forward track record."
+    },
+    {
+      "control": "cashuniv-refresh",
+      "output": "3226 matching of 3226 historical company rows \u00b7 page 1 / 65. No current NSE/BSE eligibility, live feed, indicator warmup or paper readiness is implied."
+    },
+    {
+      "control": "cashlab-mb-run",
+      "output": "Arithmetic scenario only \u00b7 3 years\nEarnings growth factor 1.5209 \u00d7 valuation multiple factor 1.0000 \u00d7 share dilution factor 1.0000\nTerminal price multiple 1.5209x \u00b7 illustrative total 1.5209x \u00b7 annualized 15.00%\n2x/3x/5x threshold: 2x NO | 3x NO | 5x"
+    },
+    {
+      "control": "cashlab-dcf-run",
+      "output": "Cannot complete request: DCF field required: base_fcf_cr"
+    },
+    {
+      "control": "cashlab-forensic-run",
+      "output": "RELIANCE \u00b7 INSUFFICIENT \u00b7 FY \u2014\nData class: PROVISIONAL_USER_SOURCE_NOT_EXCHANGE_VERIFIED\nSector: No supplied sector | Statement basis: CONSOLIDATED\nSource: Unavailable\nPiotroski: INCOMPLETE/9\nBeneish: INCOMPLETE (NOT a fraud verdict)\nCFO / net income"
+    },
+    {
+      "control": "cashlab-decision-refresh",
+      "output": "Decision records: 0 \u00b7 NO real orders placed \u00b7 No observed outcome labels."
+    },
+    {
+      "control": "cashpro-run-research",
+      "output": "0 ranked \u00b7 0 financial-version conflicts \u00b7 0 incomplete histories"
+    },
+    {
+      "control": "cashhybrid-readiness",
+      "output": "Coverage read from backend; UNVERIFIED gaps remain explicit."
+    },
+    {
+      "control": "cashhybrid-run:dsr",
+      "output": "COMPUTED \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:pbo",
+      "output": "COMPUTED \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:triple-barrier",
+      "output": "COMPUTED \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:reverse-dcf",
+      "output": "COMPUTED \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:liquidity-impact",
+      "output": "SCENARIO_ONLY \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:wilson-risk",
+      "output": "SCENARIO_ONLY \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:cusum-drift",
+      "output": "DESCRIPTIVE_MONITOR \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashhybrid-run:independent-benchmarks",
+      "output": "SUPPLIED_SERIES_COMPARISON \u00b7 Research-only; values are not independently data-source certified."
+    },
+    {
+      "control": "cashuniv-search:input",
+      "output": "7 matching of 3226 historical company rows \u00b7 page 1 / 1. No current NSE/BSE eligibility, live feed, indicator warmup or paper readiness is implied."
+    }
+  ],
+  "errors": [],
+  "api_calls": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/safety",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/result/scan",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/universe/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/screener-export/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/cash/overview",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/cash/ledger",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/cash/integrity",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/cash/performance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/universe/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/scenario/multibagger",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/forensic/RELIANCE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/decisions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/research/pro",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/quant/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/dsr",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/pbo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/triple-barrier",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/reverse-dcf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/liquidity-impact",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/wilson-risk",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/cusum-drift",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/operator/check",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/equity/quant/independent-benchmarks",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/universe/readiness",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/equity/universe/readiness",
+      "status": 200
+    }
+  ],
+  "control_counts": {
+    "total": 455,
+    "with_id": 223
+  }
+}

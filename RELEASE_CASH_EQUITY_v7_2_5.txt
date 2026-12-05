@@ -1,0 +1,16 @@
+AlphaPulse Quant v7.2.5 — v6.7.0 Research Hybrid on v7.2.4 base
+
+KEEP: v7.2.4 broker adapters, local authorization, source-only charting, dated scanner,
+      cash funded FIFO paper ledger, historical backtester, web UI and 340 legacy tests.
+ADDED: Five independently adapted v6.7.0 methods in cash_v725_research.py:
+      industrial Beneish/Piotroski forensic scores, forward FCFF DCF with
+      rate/terminal sensitivity, user-rate annual cash tax WHAT-IF,
+      Nifty-stressed diversification PCA, and chronological held-out OOF calibration.
+      One authorized FastAPI router and one integrated /pro research panel.
+REJECTED donor: synthetic/seeded financials, historical quote instant fills,
+      optional authorization, invented benchmarks, default technical scores,
+      fixed 20-case PASS and 14-panel ACTIVE claims, broker order methods.
+
+Data are USER SUPPLIED and not independently verified; diagnostics do not
+change paper orders, fills, fee schedule, cash, positions or broker order access.
+No claim of strategy profitability, official tax computation or 3226 live quotes.

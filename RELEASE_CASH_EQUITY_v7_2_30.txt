@@ -1,0 +1,8 @@
+AlphaPulse Quant v7.2.30 — Unified Master Hybrid (Complete Bug & Live-Readiness Release)
+Base: audited v7.2.30 Integrity-Preserving Hybrid + complete restoration of 3,226-stock mapping, benchmark fallbacks, and chart/Pine POST access.
+1. Restored full 3,226-stock catalog visibility in webapp/index.html (removed post-v7.2.0 unpriced filter gate that hid 3,221 catalog rows).
+2. Auto-bootstrap fallback in static/pro-unified.js loadSignals() when no manual scan has run yet.
+3. Unblocked read-only POST /api/tv/analyze, POST /api/tv/pine/scan, and POST /api/pine/scan for local loopback browser sessions while preserving strict CORS Origin and loopback guards.
+4. Added case-insensitive timeframe normalization (1d/1D, 1w/1W, 1h/1H, 4h/4H) and GET /api/screener/summary + GET /api/stocks endpoints.
+5. Restored ^NSEI / ^INDIAVIX / ^NSEBANK index fallbacks across Yahoo Finance v8, Upstox V3 (NSE_INDEX), and Angel One SmartAPI (99926000 / 99926009 / 99926017).
+6. Patched tools/run_offline_tests.py to support pytest's built-in `request` fixture, resolving all 20 fixture errors in test_v670_equity_cash_pro.py.

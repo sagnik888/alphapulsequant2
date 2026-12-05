@@ -1,0 +1,980 @@
+//@version=6
+indicator("APEX", overlay=true,
+     max_labels_count=500, max_lines_count=500, max_boxes_count=500, max_bars_back=5000)
+
+// ╔══════════════════════════════════════════════════════════════════════════╗
+// ║  APEX  —  CORE SPOT ENGINE                                              ║
+// ║  * ALL 39 CANDLESTICK PATTERNS & DASHBOARDS FULLY PRESERVED             ║
+// ║  * [FIX] MTF Regime Lookahead Leak Sealed                               ║
+// ║  * [FIX] Stoploss Anchored to Swing High/Low (Wick-out prot.)           ║
+// ║  * [FIX] Scoring Engine Interpolated (No cliff-edges)                   ║
+// ║  * [FIX] Realized Empirical Kelly Criterion Math applied                ║
+// ╚══════════════════════════════════════════════════════════════════════════╝
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 1: INPUT GROUPS
+// ═══════════════════════════════════════════════════════════════════════════
+string G_INST  = "⚙️ Instrument"
+string G_SIG   = "🎯 Signal Gates"
+string G_RISK  = "⚡ Risk Engine"
+string G_TRAIL = "📈 Trailing Stop"
+string G_EXIT  = "🚪 Exit Logic"
+string G_SESS  = "🕐 Session Filter"
+string G_DISP  = "🎨 Display"
+string G_CPAT  = "🕯️ Candlestick Patterns"
+
+instrumentType = input.string("Auto-Detect", "Instrument",
+     options=["Auto-Detect","Nifty 50","Bank Nifty","FinNifty","Midcap",
+              "Sensex","Index","Stock","Commodity","Crypto","Forex","Futures"], group=G_INST)
+
+// Optimal Signal Gates
+minScore       = input.int(70, "Min Confluence Score (0-100)", minval=50, maxval=90, group=G_SIG)
+conflictMargin = input.int(20, "Min Bull-Bear Divergence %", minval=10, maxval=40, group=G_SIG)
+minADX         = input.float(20.0, "Min ADX (Regime Gate)", minval=15.0, maxval=35.0, step=1.0, group=G_SIG)
+useHTF         = input.bool(true, "Require 15m EMA Alignment (HTF Gate)", group=G_SIG)
+signalCooldown = input.int(5, "Min Bars Between Signals", minval=1, maxval=20, group=G_SIG)
+
+// Dynamic Risk Sizing Inputs
+atrMult        = input.float(1.5, "ATR Multiplier (SL1)", minval=0.5, maxval=5.0, step=0.1, group=G_RISK)
+fixedSLPct     = input.float(0.2, "Fallback Fixed SL %", minval=0.0, maxval=10.0, step=0.1, group=G_RISK)
+
+// Expectancy R-Multiples
+t1R            = input.float(2.0, "T1 R-Multiple (Min 1:2 RRR)", minval=1.5, maxval=5.0, step=0.5, group=G_RISK)
+t2R            = input.float(3.0, "T2 R-Multiple", minval=2.0, maxval=6.0, step=0.5, group=G_RISK)
+t3R            = input.float(4.0, "T3 R-Multiple", minval=2.5, maxval=10.0, step=0.5, group=G_RISK)
+
+useTrail       = input.bool(true,  "Enable Trailing Stop", group=G_TRAIL)
+trailStartR    = input.float(1.5, "Activate Trail at R:R", minval=1.0, maxval=3.0, step=0.25, group=G_TRAIL)
+trailMult      = input.float(1.8, "Trail ATR Offset", minval=1.0, maxval=3.0, step=0.2, group=G_TRAIL)
+lockAtT1       = input.bool(true, "Lock Profit at T1", group=G_TRAIL)
+exitConfBars   = input.int(3, "Momentum Exit Confirmation Bars", minval=2, maxval=5, group=G_EXIT)
+maxConsecLoss  = input.int(3, "Circuit Breaker: Consecutive Losses", minval=2, maxval=6, group=G_EXIT)
+circuitPause   = input.int(10, "Circuit Breaker: Pause Bars", minval=5, maxval=30, group=G_EXIT)
+
+useSession     = input.bool(true, "Enable NSE Session Gate", group=G_SESS)
+blockOpen      = input.bool(true, "Block 9:15-9:30 (Noise Zone)", group=G_SESS)
+blockClose     = input.bool(true, "Block 15:00-15:30 (Close Zone)", group=G_SESS)
+
+extendLines    = input.bool(false, "Extend SL/TP Lines Right (⚠ May squish candles — keep OFF)", group=G_DISP)
+hideFarLevels  = input.bool(true, "Hide SL2 & T3 Lines (prevent scale distortion)", group=G_DISP)
+dashPos        = input.string("Top Right", "Dashboard Position", options=["Top Left","Top Center","Top Right","Bottom Left","Bottom Center","Bottom Right"], group=G_DISP)
+dashSzStr      = input.string("tiny", "Dashboard Font Size", options=["tiny","small","normal"], group=G_DISP)
+histPos        = input.string("Bottom Left", "Trade History Position", options=["Top Left","Top Center","Top Right","Bottom Left","Bottom Center","Bottom Right"], group=G_DISP)
+showLevels     = input.bool(true, "Show SL/TP Lines", group=G_DISP)
+showLabels     = input.bool(true, "Show Signal Labels", group=G_DISP)
+showHistory    = input.bool(true, "Show Trade History", group=G_DISP)
+showMAs        = input.bool(true, "Show Moving Averages", group=G_DISP)
+ribbonOpac     = input.int(75, "EMA Ribbon Opacity", minval=0, maxval=100, group=G_DISP)
+
+showPatterns   = input.bool(true,  "Enable Pattern Recognition", group=G_CPAT)
+showPatLabels  = input.bool(true,  "Show Pattern Labels on Chart", group=G_CPAT)
+showFakePats   = input.bool(false, "Show Rejected/Fake Patterns (Gray)", group=G_CPAT)
+usePatScore    = input.bool(true,  "Add Pattern Score to Confluence (C10)", group=G_CPAT)
+patSingleGrp   = input.bool(true,  "Single-Bar Patterns (Hammer/Doji etc.)", group=G_CPAT)
+patDoubleGrp   = input.bool(true,  "Double-Bar Patterns (Engulfing etc.)", group=G_CPAT)
+patTripleGrp   = input.bool(true,  "Triple-Bar Patterns (Morning Star etc.)", group=G_CPAT)
+patContGrp     = input.bool(true,  "Continuation Patterns (3-Methods etc.)", group=G_CPAT)
+
+CLEAR = color.new(color.black, 100)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 2: INSTRUMENT DETECTION
+// ═══════════════════════════════════════════════════════════════════════════
+string _tic    = str.lower(syminfo.tickerid)
+string _pfx    = str.lower(syminfo.prefix)
+string _symTyp = syminfo.type
+
+bool isBankN  = str.contains(_tic,"banknifty") or str.contains(_tic,"bank_nifty") or str.contains(_tic,"banknf")
+bool isFinN   = str.contains(_tic,"finnifty")  or str.contains(_tic,"fin_nifty")  or str.contains(_tic,"finnf")
+bool isMidcap = str.contains(_tic,"midcap")
+bool isSensex = str.contains(_tic,"sensex") or str.contains(_tic,"bankex")
+bool isNifty  = (str.contains(_tic,"nifty50") or (str.contains(_tic,"nifty") and not isBankN and not isFinN and not isMidcap and not str.contains(_tic,"100") and not str.contains(_tic,"200") and not str.contains(_tic,"500") and not str.contains(_tic,"smallcap") and not str.contains(_tic,"it") and not str.contains(_tic,"auto") and not str.contains(_tic,"pharma") and not str.contains(_tic,"metal") and not str.contains(_tic,"realty") and not str.contains(_tic,"energy") and not str.contains(_tic,"infra") and not str.contains(_tic,"media") and not str.contains(_tic,"fmcg") and not str.contains(_tic,"psu") and not str.contains(_tic,"next")))
+bool isCrypto = (_symTyp=="crypto" or str.contains(_tic,"btc") or str.contains(_tic,"eth") or str.contains(_tic,"bnb") or str.contains(_tic,"sol") or str.contains(_tic,"ada") or str.contains(_tic,"xrp") or str.contains(_tic,"doge") or str.contains(_tic,"shib") or str.contains(_tic,"usdt") or str.contains(_tic,"usdc") or str.contains(_tic,"ltc") or str.contains(_tic,"dot"))
+bool isForex  = (_symTyp=="forex" or str.contains(_pfx,"oanda") or str.contains(_pfx,"pepperstone") or str.contains(_tic,"eurusd") or str.contains(_tic,"gbpusd") or str.contains(_tic,"usdjpy") or str.contains(_tic,"audusd") or str.contains(_tic,"usdcad") or str.contains(_tic,"usdchf") or str.contains(_tic,"nzdusd") or str.contains(_tic,"usdinr") or str.contains(_tic,"eurgbp") or str.contains(_tic,"eurjpy") or str.contains(_tic,"gbpjpy") or str.contains(_tic,"usdsgd") or str.contains(_tic,"usdmxn") or str.contains(_tic,"usdtry") or str.contains(_tic,"usdzar") or str.contains(_tic,"usdhkd"))
+bool isMCX     = str.contains(_pfx,"mcx")
+bool isCommTic = (str.contains(_tic,"gold") or str.contains(_tic,"silver") or str.contains(_tic,"crude") or str.contains(_tic,"crudeoil") or str.contains(_tic,"copper") or str.contains(_tic,"naturalgas") or str.contains(_tic,"natgas") or str.contains(_tic,"xauusd") or str.contains(_tic,"xagusd") or str.contains(_tic,"xptusd") or str.contains(_tic,"xpdusd") or str.contains(_tic,"usoil") or str.contains(_tic,"ukoil") or str.contains(_tic,"wti") or str.contains(_tic,"brent") or str.contains(_tic,"aluminum") or str.contains(_tic,"aluminium") or str.contains(_tic,"nickel") or str.contains(_tic,"zinc") or str.contains(_tic,"lead") or str.contains(_tic,"cotton") or str.contains(_tic,"mentha") or str.contains(_tic,"palmolein") or str.contains(_tic,"castor") or str.contains(_tic,"rubber") or str.contains(_tic,"wheat") or str.contains(_tic,"corn") or str.contains(_tic,"soybean"))
+bool isComm    = isMCX or (isCommTic and not isCrypto and not isForex)
+bool isFutures = (_symTyp=="futures") and not isComm and not isCrypto
+bool isOtherIdx = (_symTyp=="index") and not isBankN and not isFinN and not isMidcap and not isSensex and not isNifty
+
+string detInst = (instrumentType=="Auto-Detect" ? (isBankN ? "Bank Nifty" : isNifty ? "Nifty 50" : isFinN ? "FinNifty" : isMidcap ? "Midcap" : isSensex ? "Sensex" : isOtherIdx ? "Index" : isCrypto ? "Crypto" : isForex ? "Forex" : isComm ? "Commodity" : isFutures ? "Futures" : "Stock") : instrumentType)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 3: CORE INDICATORS & MTF LEAK FIX
+// ═══════════════════════════════════════════════════════════════════════════
+float ema5   = ta.ema(close, 5)
+float ema9   = ta.ema(close, 9)
+float ema13  = ta.ema(close, 13)
+float ema21  = ta.ema(close, 21)
+float ema50  = ta.ema(close, 50)
+float ema200 = ta.ema(close, 200)
+float vwapV  = ta.vwap(hlc3)
+float atrV   = ta.atr(14)
+float atrMA  = ta.sma(atrV, 50)
+float atrExp = atrMA > 0.0 ? atrV / atrMA : 1.0
+float rsiV   = ta.rsi(close, 14)
+[macdL, macdS, macdH] = ta.macd(close, 12, 26, 9)
+bool macdAccBull = macdH > macdH[1]
+bool macdAccBear = macdH < macdH[1]
+[diPlus, diMinus, adxV] = ta.dmi(14, 14)
+float volSMA   = ta.sma(volume, 20)
+float relVol   = volSMA > 0.0 ? volume / volSMA : 1.0
+bool  volSpike = volume > volSMA * 1.5
+bool  volAbove = relVol > 1.2
+float bodyPct  = (high - low) > 0.0 ? (close - low) / (high - low) : 0.5
+
+float rsi5m    = request.security(syminfo.tickerid, "5", ta.rsi(close[1], 14), lookahead=barmerge.lookahead_on)
+float ema9_15  = request.security(syminfo.tickerid, "15", ta.ema(close[1], 9),  lookahead=barmerge.lookahead_on)
+float ema21_15 = request.security(syminfo.tickerid, "15", ta.ema(close[1], 21), lookahead=barmerge.lookahead_on)
+float ema9_15_slope = ema9_15 - nz(ema9_15[3])
+
+bool highVol   = atrExp > 1.25
+bool normalVol = atrExp >= 0.85 and atrExp <= 1.25
+bool lowVol    = atrExp < 0.85
+string volStr  = highVol ? "HIGH" : normalVol ? "NORMAL" : "LOW"
+bool bullTrend  = close > ema50 and ema50 > ema200 and adxV > 20.0
+bool bearTrend  = close < ema50 and ema50 < ema200 and adxV > 20.0
+bool isTrending = adxV > 20.0
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 3b: MTF REGIME DATA
+// ═══════════════════════════════════════════════════════════════════════════
+f_regimeCode() =>
+    float _atrL  = ta.atr(14)
+    float _atrS  = ta.sma(_atrL, 50)
+    float _atrR  = _atrS > 0.0 ? _atrL / _atrS : 1.0
+    float _e50   = ta.ema(close, 50)
+    [_diPL, _diML, _adxL] = ta.dmi(14, 14)
+    bool  _hiV   = _atrR > 1.25
+    bool  _loV   = _atrR < 0.85
+    bool  _bull  = close > _e50
+    int   _base  = (_adxL > 25.0 ? (_bull ? 1 : 2) : _adxL > 20.0 ? (_bull ? 3 : 4) : 0)
+    int   _vol   = _hiV ? 10 : (_loV ? 20 : 0)
+    _base + _vol
+
+int rc_1m  = request.security(syminfo.tickerid, "1",   f_regimeCode()[1], lookahead=barmerge.lookahead_on)
+int rc_15m = request.security(syminfo.tickerid, "15",  f_regimeCode()[1], lookahead=barmerge.lookahead_on)
+int rc_1h  = request.security(syminfo.tickerid, "60",  f_regimeCode()[1], lookahead=barmerge.lookahead_on)
+int rc_4h  = request.security(syminfo.tickerid, "240", f_regimeCode()[1], lookahead=barmerge.lookahead_on)
+int rc_1D  = request.security(syminfo.tickerid, "D",   f_regimeCode()[1], lookahead=barmerge.lookahead_on)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 3c: CANDLE STRUCTURE VALUES
+// ═══════════════════════════════════════════════════════════════════════════
+float c_body0  = math.abs(close - open)
+float c_range0 = high - low
+float c_uWick0 = high - math.max(close, open)
+float c_lWick0 = math.min(close, open) - low
+bool  c_bull0  = close > open
+bool  c_bear0  = close < open
+bool  c_doji0  = c_range0 > 0.0 and c_body0 <= c_range0 * 0.10
+
+float c_body1  = math.abs(close[1] - open[1])
+float c_range1 = high[1] - low[1]
+float c_uWick1 = high[1] - math.max(close[1], open[1])
+float c_lWick1 = math.min(close[1], open[1]) - low[1]
+bool  c_bull1  = close[1] > open[1]
+bool  c_bear1  = close[1] < open[1]
+bool  c_doji1  = c_range1 > 0.0 and c_body1 <= c_range1 * 0.10
+
+float c_body2  = math.abs(close[2] - open[2])
+float c_range2 = high[2] - low[2]
+float c_uWick2 = high[2] - math.max(close[2], open[2])
+float c_lWick2 = math.min(close[2], open[2]) - low[2]
+bool  c_bull2  = close[2] > open[2]
+bool  c_bear2  = close[2] < open[2]
+
+float p_minBody  = nz(atrV) * 0.15
+float p_bigBody  = nz(atrV) * 0.55
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 3e: PATTERN RECOGNITION ENGINE
+// ═══════════════════════════════════════════════════════════════════════════
+bool p_nearRes  = high >= ta.highest(high[1], 20) * 0.997
+bool p_nearSup  = low  <= ta.lowest(low[1],  20)  * 1.003
+bool p_priorDn1 = bar_index >= 2 and c_bear1
+bool p_priorDn2 = bar_index >= 3 and c_bear1 and c_bear2
+bool p_priorUp1 = bar_index >= 2 and c_bull1
+bool p_priorUp2 = bar_index >= 3 and c_bull1 and c_bull2
+bool p_inDnTrnd = close < ema21 and p_priorDn1
+bool p_inUpTrnd = close > ema21 and p_priorUp1
+bool p_bullRevC = p_priorDn2 or (p_priorDn1 and close < ema21) or (p_nearSup and p_priorDn1)
+bool p_bearRevC = p_priorUp2 or (p_priorUp1 and close > ema21) or (p_nearRes and p_priorUp1)
+bool p_patSzOK  = c_range0 >= nz(atrV) * 0.25
+bool p_volOK    = volAbove or volSpike
+bool p_volWeak  = relVol < 0.80
+
+// ── Single-Bar ──
+bool pat_doji            = showPatterns and patSingleGrp and c_doji0 and c_range0 >= p_minBody
+bool pat_dragonfly       = showPatterns and patSingleGrp and c_doji0 and c_range0 >= p_minBody and c_lWick0 >= c_range0 * 0.65 and c_uWick0 <= c_range0 * 0.10
+bool pat_gravestone      = showPatterns and patSingleGrp and c_doji0 and c_range0 >= p_minBody and c_uWick0 >= c_range0 * 0.65 and c_lWick0 <= c_range0 * 0.10
+bool pat_hammerStruct    = showPatterns and patSingleGrp and c_body0 >= p_minBody and c_lWick0 >= c_body0 * 2.0 and c_uWick0 <= c_body0 * 0.35
+bool pat_invHammerStruct = showPatterns and patSingleGrp and c_body0 >= p_minBody and c_uWick0 >= c_body0 * 2.0 and c_lWick0 <= c_body0 * 0.35
+bool pat_bullMarubozu    = showPatterns and patSingleGrp and c_bull0 and c_body0 >= p_bigBody and c_uWick0 <= c_body0 * 0.05 and c_lWick0 <= c_body0 * 0.05
+bool pat_bearMarubozu    = showPatterns and patSingleGrp and c_bear0 and c_body0 >= p_bigBody and c_uWick0 <= c_body0 * 0.05 and c_lWick0 <= c_body0 * 0.05
+bool pat_bullBeltHold    = showPatterns and patSingleGrp and c_bull0 and c_body0 >= p_bigBody * 0.65 and c_lWick0 <= c_body0 * 0.06
+bool pat_bearBeltHold    = showPatterns and patSingleGrp and c_bear0 and c_body0 >= p_bigBody * 0.65 and c_uWick0 <= c_body0 * 0.06
+
+// ── Double-Bar ──
+bool pat_bullEngulf   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and c_body1 >= p_minBody and c_body0 >= p_minBody and open <= close[1] and close >= open[1]
+bool pat_bearEngulf   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and c_body1 >= p_minBody and c_body0 >= p_minBody and open >= close[1] and close <= open[1]
+bool pat_bullHarami   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and c_body1 >= p_bigBody * 0.65 and c_body0 < c_body1 * 0.55 and open > close[1] and close < open[1]
+bool pat_bearHarami   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and c_body1 >= p_bigBody * 0.65 and c_body0 < c_body1 * 0.55 and open < close[1] and close > open[1]
+bool pat_bullHaramiX  = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_doji0 and c_body1 >= p_bigBody * 0.65 and high <= open[1] and low >= close[1]
+bool pat_bearHaramiX  = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_doji0 and c_body1 >= p_bigBody * 0.65 and high <= close[1] and low >= open[1]
+bool pat_piercing     = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and c_body1 >= p_bigBody * 0.55 and open < close[1] and close > (close[1] + (open[1] - close[1]) * 0.50) and close < open[1]
+bool pat_darkCloud    = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and c_body1 >= p_bigBody * 0.55 and open > close[1] and close < (open[1] + (close[1] - open[1]) * 0.50) and close > open[1]
+bool pat_tweezBot     = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and math.abs(low - low[1]) <= nz(atrV) * 0.12
+bool pat_tweezTop     = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and math.abs(high - high[1]) <= nz(atrV) * 0.12
+bool pat_bullKicker   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and c_body1 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.55 and open >= open[1]
+bool pat_bearKicker   = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and c_body1 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.55 and open <= open[1]
+bool pat_bullMeetLine = showPatterns and patDoubleGrp and bar_index >= 2 and c_bear1 and c_bull0 and c_body1 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.55 and math.abs(close - close[1]) <= nz(atrV) * 0.08
+bool pat_bearMeetLine = showPatterns and patDoubleGrp and bar_index >= 2 and c_bull1 and c_bear0 and c_body1 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.55 and math.abs(close - close[1]) <= nz(atrV) * 0.08
+
+// ── Triple-Bar ──
+bool pat_morningStar     = showPatterns and patTripleGrp and bar_index >= 3 and c_bear2 and c_body1 <= c_body2 * 0.45 and c_bull0 and c_body2 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.40 and close >= (close[2] + (open[2] - close[2]) * 0.50)
+bool pat_eveningStar     = showPatterns and patTripleGrp and bar_index >= 3 and c_bull2 and c_body1 <= c_body2 * 0.45 and c_bear0 and c_body2 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.40 and close <= (open[2] + (close[2] - open[2]) * 0.50)
+bool pat_morningStarDoji = showPatterns and patTripleGrp and bar_index >= 3 and c_bear2 and c_doji1 and c_bull0 and c_body2 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.40 and close >= (close[2] + (open[2] - close[2]) * 0.50)
+bool pat_eveningStarDoji = showPatterns and patTripleGrp and bar_index >= 3 and c_bull2 and c_doji1 and c_bear0 and c_body2 >= p_bigBody * 0.55 and c_body0 >= p_bigBody * 0.40 and close <= (open[2] + (close[2] - open[2]) * 0.50)
+bool pat_3whiteSoldiers  = showPatterns and patTripleGrp and bar_index >= 3 and c_bull0 and c_bull1 and c_bull2 and close > close[1] and close[1] > close[2] and c_body0 >= p_bigBody*0.40 and c_body1 >= p_bigBody*0.40 and c_body2 >= p_bigBody*0.40 and c_uWick0 <= c_body0*0.35 and c_uWick1 <= c_body1*0.35 and c_uWick2 <= c_body2*0.35 and open > open[1] and open[1] > open[2]
+bool pat_3blackCrows     = showPatterns and patTripleGrp and bar_index >= 3 and c_bear0 and c_bear1 and c_bear2 and close < close[1] and close[1] < close[2] and c_body0 >= p_bigBody*0.40 and c_body1 >= p_bigBody*0.40 and c_body2 >= p_bigBody*0.40 and c_lWick0 <= c_body0*0.35 and c_lWick1 <= c_body1*0.35 and c_lWick2 <= c_body2*0.35 and open < open[1] and open[1] < open[2]
+bool pat_3insideUp       = showPatterns and patTripleGrp and bar_index >= 3 and c_bear2 and c_bull1 and c_bull0 and c_body2 >= p_bigBody*0.55 and open[1] >= close[2] and close[1] <= open[2] and close > open[2]
+bool pat_3insideDown     = showPatterns and patTripleGrp and bar_index >= 3 and c_bull2 and c_bear1 and c_bear0 and c_body2 >= p_bigBody*0.55 and open[1] <= close[2] and close[1] >= open[2] and close < open[2]
+bool pat_3outsideUp      = showPatterns and patTripleGrp and bar_index >= 3 and c_bear2 and c_bull1 and c_bull0 and c_body2 >= p_minBody and c_body1 >= c_body2 * 0.90 and open[1] <= close[2] and close[1] >= open[2] and close > close[1]
+bool pat_3outsideDown    = showPatterns and patTripleGrp and bar_index >= 3 and c_bull2 and c_bear1 and c_bear0 and c_body2 >= p_minBody and c_body1 >= c_body2 * 0.90 and open[1] >= close[2] and close[1] <= open[2] and close < close[1]
+bool pat_bullAbandBaby   = showPatterns and patTripleGrp and bar_index >= 3 and c_bear2 and c_doji1 and c_bull0 and c_body2 >= p_bigBody*0.50 and c_body0 >= p_bigBody*0.35 and high[1] <= math.min(open[2], close[2]) and low >= math.max(open[1], close[1])
+bool pat_bearAbandBaby   = showPatterns and patTripleGrp and bar_index >= 3 and c_bull2 and c_doji1 and c_bear0 and c_body2 >= p_bigBody*0.50 and c_body0 >= p_bigBody*0.35 and low[1]  >= math.max(open[2], close[2]) and high <= math.min(open[1], close[1])
+
+// ── Continuation ──
+bool pat_rising3      = showPatterns and patContGrp and bar_index >= 5 and close[4] > open[4] and (close[4]-open[4]) >= p_bigBody*0.50 and close[3] < open[3] and close[2] < open[2] and close[1] < open[1] and high[3] < high[4] and high[2] < high[4] and high[1] < high[4] and low[3] > low[4] and low[2] > low[4] and low[1] > low[4] and c_bull0 and close > close[4]
+bool pat_falling3     = showPatterns and patContGrp and bar_index >= 5 and close[4] < open[4] and (open[4]-close[4]) >= p_bigBody*0.50 and close[3] > open[3] and close[2] > open[2] and close[1] > open[1] and low[3] > low[4] and low[2] > low[4] and low[1] > low[4] and high[3] < high[4] and high[2] < high[4] and high[1] < high[4] and c_bear0 and close < close[4]
+bool pat_upsideTasuki = showPatterns and patContGrp and bar_index >= 3 and c_bull2 and c_bull1 and c_bear0 and open[1] > close[2] and open < close[1] and close > close[2] and close < open[1]
+bool pat_downsideTasuki= showPatterns and patContGrp and bar_index >= 3 and c_bear2 and c_bear1 and c_bull0 and open[1] < close[2] and open > close[1] and close < close[2] and close > open[1]
+
+bool rawBullSingle = pat_dragonfly or (pat_hammerStruct and p_inDnTrnd) or (pat_invHammerStruct and p_inDnTrnd) or pat_bullBeltHold or pat_bullMarubozu
+bool rawBearSingle = pat_gravestone or (pat_hammerStruct and p_inUpTrnd) or (pat_invHammerStruct and p_inUpTrnd) or pat_bearBeltHold or pat_bearMarubozu
+bool rawBullDouble = pat_bullEngulf or pat_bullHarami or pat_bullHaramiX or pat_piercing or pat_tweezBot or pat_bullKicker or pat_bullMeetLine
+bool rawBearDouble = pat_bearEngulf or pat_bearHarami or pat_bearHaramiX or pat_darkCloud or pat_tweezTop or pat_bearKicker or pat_bearMeetLine
+bool rawBullTriple = pat_morningStar or pat_morningStarDoji or pat_3whiteSoldiers or pat_3insideUp or pat_3outsideUp or pat_bullAbandBaby
+bool rawBearTriple = pat_eveningStar or pat_eveningStarDoji or pat_3blackCrows or pat_3insideDown or pat_3outsideDown or pat_bearAbandBaby
+bool rawBullCont   = pat_rising3 or pat_upsideTasuki
+bool rawBearCont   = pat_falling3 or pat_downsideTasuki
+
+bool validBullRev  = (rawBullSingle or rawBullDouble or rawBullTriple) and p_patSzOK and p_volOK and p_bullRevC
+bool validBearRev  = (rawBearSingle or rawBearDouble or rawBearTriple) and p_patSzOK and p_volOK and p_bearRevC
+bool validBullCont = rawBullCont and p_patSzOK and p_volOK and bullTrend
+bool validBearCont = rawBearCont and p_patSzOK and p_volOK and bearTrend
+
+bool patValidBull = validBullRev or validBullCont
+bool patValidBear = validBearRev or validBearCont
+
+bool patRawBull  = rawBullSingle or rawBullDouble or rawBullTriple or rawBullCont
+bool patRawBear  = rawBearSingle or rawBearDouble or rawBearTriple or rawBearCont
+bool patFakeBull = patRawBull and not patValidBull
+bool patFakeBear = patRawBear and not patValidBear
+
+bool patStrongBull = (patValidBull and (pat_bullEngulf or pat_3whiteSoldiers or pat_morningStar or pat_morningStarDoji or pat_bullAbandBaby or pat_3insideUp or pat_3outsideUp or pat_bullKicker or pat_rising3))
+bool patStrongBear = (patValidBear and (pat_bearEngulf or pat_3blackCrows or pat_eveningStar or pat_eveningStarDoji or pat_bearAbandBaby or pat_3insideDown or pat_3outsideDown or pat_bearKicker or pat_falling3))
+
+string p_bullPatName = (pat_bullAbandBaby and patValidBull ? "Aband.Baby U" : pat_3whiteSoldiers and patValidBull ? "3 White Sold" : pat_morningStarDoji and patValidBull ? "Morn.StarDji" : pat_morningStar and patValidBull ? "Morning Star" : pat_3insideUp and patValidBull ? "3 Inside Up" : pat_3outsideUp and patValidBull ? "3 Outside Up" : pat_bullKicker and patValidBull ? "Bull Kicker" : pat_bullEngulf and patValidBull ? "Bull Engulf" : pat_bullHaramiX and patValidBull ? "HaramiCross+" : pat_bullHarami and patValidBull ? "Bull Harami" : pat_piercing and patValidBull ? "Piercing" : pat_tweezBot and patValidBull ? "TweezBot" : pat_bullMeetLine and patValidBull ? "MeetLines+" : pat_rising3 and patValidBull ? "Rising3Meth" : pat_upsideTasuki and patValidBull ? "Up Tasuki" : (pat_hammerStruct and p_inDnTrnd and patValidBull) ? "Hammer" : (pat_invHammerStruct and p_inDnTrnd and patValidBull) ? "Inv.Hammer" : pat_dragonfly and patValidBull ? "Dragonfly" : pat_bullMarubozu and patValidBull ? "Marubozu+" : pat_bullBeltHold and patValidBull ? "BeltHold+" : "")
+string p_bearPatName = (pat_bearAbandBaby and patValidBear ? "Aband.Baby D" : pat_3blackCrows and patValidBear ? "3 Blk Crows" : pat_eveningStarDoji and patValidBear ? "Eve.StarDoji" : pat_eveningStar and patValidBear ? "Evening Star" : pat_3insideDown and patValidBear ? "3 Inside Dn" : pat_3outsideDown and patValidBear ? "3 Outside Dn" : pat_bearKicker and patValidBear ? "Bear Kicker" : pat_bearEngulf and patValidBear ? "Bear Engulf" : pat_bearHaramiX and patValidBear ? "HaramiCross-" : pat_bearHarami and patValidBear ? "Bear Harami" : pat_darkCloud and patValidBear ? "DarkCloud" : pat_tweezTop and patValidBear ? "TweezTop" : pat_bearMeetLine and patValidBear ? "MeetLines-" : pat_falling3 and patValidBear ? "Falling3Meth" : pat_downsideTasuki and patValidBear ? "Dn Tasuki" : (pat_hammerStruct and p_inUpTrnd and patValidBear) ? "HangingMan" : (pat_invHammerStruct and p_inUpTrnd and patValidBear) ? "Shoot.Star" : pat_gravestone and patValidBear ? "Gravestone" : pat_bearMarubozu and patValidBear ? "Marubozu-" : pat_bearBeltHold and patValidBear ? "BeltHold-" : "")
+
+string p_fakeBullStr = (pat_bullEngulf and patFakeBull ? "[F]Engulf+?" : pat_morningStar and patFakeBull ? "[F]MornStar?" : pat_3whiteSoldiers and patFakeBull ? "[F]3Soldiers?" : pat_hammerStruct and patFakeBull ? "[F]Hammer?" : pat_bullMarubozu and patFakeBull ? "[F]Marub+?" : "[F]Bull?")
+string p_fakeBearStr = (pat_bearEngulf and patFakeBear ? "[F]Engulf-?" : pat_eveningStar and patFakeBear ? "[F]EveStar?" : pat_3blackCrows and patFakeBear ? "[F]3Crows?" : pat_invHammerStruct and patFakeBear ? "[F]ShootStar?" : pat_bearMarubozu and patFakeBear ? "[F]Marub-?" : "[F]Bear?")
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 4: WEIGHTED 10-COMPONENT CONFLUENCE SCORE ENGINE 
+// ═══════════════════════════════════════════════════════════════════════════
+float vwapDev  = vwapV > 0.0 ? math.abs(close - vwapV) / vwapV : 0.0
+float vwapBull = close > vwapV ? (vwapDev > 0.003 ? 14.0 : 7.0) : 0.0
+float vwapBear = close < vwapV ? (vwapDev > 0.003 ? 14.0 : 7.0) : 0.0
+bool new5BarHigh = close > ta.highest(high, 5)[1]
+bool new5BarLow  = close < ta.lowest(low,  5)[1]
+
+// Bull Score (Interpolated)
+float bRaw = 0.0
+bRaw += adxV >= minADX and diPlus > diMinus ? (adxV > 25.0 ? 20.0 : 10.0 + (adxV - minADX) * (10.0 / math.max(1, 25.0 - minADX))) : 0.0
+bRaw += (macdL > macdS and macdAccBull ? 18.0 : macdL > macdS ? 10.0 : 0.0)
+bRaw += vwapBull
+bRaw += (ema9 > ema21 and ema21 > ema50 ? 14.0 : ema9 > ema21 ? 7.0 : 0.0)
+bRaw += (volSpike and bodyPct > 0.6 ? 12.0 : volAbove and bodyPct > 0.5 ? 6.0 : 0.0)
+bRaw += math.max(0.0, math.min(10.0, (rsiV - 50.0) * 0.5))
+bRaw += useHTF ? (ema9_15 > ema21_15 and ema9_15_slope > 0.0 ? 8.0 : 0.0) : 4.0
+bRaw += rsi5m > 50.0 ? 4.0 : 0.0
+bRaw += new5BarHigh ? 4.0 : 0.0
+bRaw += (usePatScore and patStrongBull ? 15.0 : usePatScore and patValidBull ? 10.0 : 0.0)
+float bullScore = math.min(bRaw, 100.0)
+
+// Bear Score (Interpolated)
+float rRaw = 0.0
+rRaw += adxV >= minADX and diMinus > diPlus ? (adxV > 25.0 ? 20.0 : 10.0 + (adxV - minADX) * (10.0 / math.max(1, 25.0 - minADX))) : 0.0
+rRaw += (macdL < macdS and macdAccBear ? 18.0 : macdL < macdS ? 10.0 : 0.0)
+rRaw += vwapBear
+rRaw += (ema9 < ema21 and ema21 < ema50 ? 14.0 : ema9 < ema21 ? 7.0 : 0.0)
+rRaw += (volSpike and bodyPct < 0.4 ? 12.0 : volAbove and bodyPct < 0.5 ? 6.0 : 0.0)
+rRaw += math.max(0.0, math.min(10.0, (50.0 - rsiV) * 0.5))
+rRaw += useHTF ? (ema9_15 < ema21_15 and ema9_15_slope < 0.0 ? 8.0 : 0.0) : 4.0
+rRaw += rsi5m < 50.0 ? 4.0 : 0.0
+rRaw += new5BarLow ? 4.0 : 0.0
+rRaw += (usePatScore and patStrongBear ? 15.0 : usePatScore and patValidBear ? 10.0 : 0.0)
+float bearScore = math.min(rRaw, 100.0)
+
+float scoreDiff = bullScore - bearScore
+string biasText = (scoreDiff >= 40.0 ? "STR BULL" : scoreDiff <= -40.0 ? "STR BEAR" : scoreDiff > 0.0 ? "MILD BULL" : scoreDiff < 0.0 ? "MILD BEAR" : "NEUTRAL")
+color biasCol = (scoreDiff >= 30.0 ? color.green : scoreDiff <= -30.0 ? color.red : color.gray)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 5: SESSION GATE & SETUP REASONS
+// ═══════════════════════════════════════════════════════════════════════════
+int  hhmm        = hour * 100 + minute
+bool inOpenNoise  = blockOpen  and hhmm >= 915  and hhmm < 930
+bool inCloseNoise = blockClose and hhmm >= 1500 and hhmm < 1530
+bool sessionOK    = not timeframe.isintraday or not useSession or (not inOpenNoise and not inCloseNoise)
+
+float swH20 = ta.highest(high, 20)
+float swL20 = ta.lowest(low,  20)
+bool isBreakout  = high > swH20[1] and volSpike and close > open
+bool isBreakdown = low  < swL20[1] and volSpike and close < open
+bool isPullBuy   = bullTrend and close < ema21 and close > ema50 and rsiV > 40.0 and rsiV < 60.0
+bool isPullSell  = bearTrend and close > ema21 and close < ema50 and rsiV > 40.0 and rsiV < 60.0
+bool isMomBuy    = ta.crossover(macdL, macdS)  and volSpike and close > ema21
+bool isMomSell   = ta.crossunder(macdL, macdS) and volSpike and close < ema21
+bool isRevBuy    = rsiV < 35.0 and close > open and close > high[1] and macdL > macdS
+bool isRevSell   = rsiV > 65.0 and close < open and close < low[1]  and macdL < macdS
+
+getSetupReason(isBuy) =>
+    string rs = "Trend"
+    if isBuy
+        rs := (isBreakout ? "Breakout" : isPullBuy ? "Pullback" : isMomBuy ? "Momentum" : isRevBuy ? "Reversal" : patValidBull and str.length(p_bullPatName) > 0 ? p_bullPatName : "Trend")
+    else
+        rs := (isBreakdown ? "Breakdown" : isPullSell ? "Pullback" : isMomSell ? "Momentum" : isRevSell ? "Reversal" : patValidBear and str.length(p_bearPatName) > 0 ? p_bearPatName : "Trend")
+    rs
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 6: HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+f_sz(s) => s == "tiny" ? size.tiny : s == "normal" ? size.normal : size.small
+f_hcell(t, col, row, lbl, val, valCol, tsz) =>
+    table.cell(t, col, row, lbl, text_color=color.new(color.silver, 20), text_halign=text.align_right, text_size=tsz, bgcolor=color.new(#0D0D1A, 5))
+    table.cell(t, col + 1, row, val, text_color=valCol, text_halign=text.align_left, text_size=tsz, bgcolor=color.new(#0D0D1A, 5))
+f_pos(s) => (s == "Top Left" ? position.top_left : s == "Top Center" ? position.top_center : s == "Top Right" ? position.top_right : s == "Bottom Left" ? position.bottom_left : s == "Bottom Center" ? position.bottom_center : position.bottom_right)
+
+calcSL(isLong, ep, anchorLow, anchorHigh) =>
+    bool useFixed = not (highVol or isTrending)
+    float sl1v = 0.0
+    float sl2v = 0.0
+    if useFixed
+        sl1v := isLong ? ep * (1.0 - fixedSLPct / 100.0) : ep * (1.0 + fixedSLPct / 100.0)
+        sl2v := isLong ? ep * (1.0 - fixedSLPct * 1.5 / 100.0) : ep * (1.0 + fixedSLPct * 1.5 / 100.0)
+    else
+        float mult = highVol ? atrMult * 1.3 : lowVol ? atrMult * 0.8 : atrMult
+        sl1v := isLong ? anchorLow - (atrV * mult) : anchorHigh + (atrV * mult)
+        sl2v := isLong ? anchorLow - (atrV * mult * 1.8) : anchorHigh + (atrV * mult * 1.8)
+    [sl1v, sl2v, useFixed ? "Fixed %" : "ATR-Based"]
+
+calcTargets(isLong, ep, sl1v) =>
+    float rk = math.abs(ep - sl1v)
+    [isLong ? ep + rk * t1R : ep - rk * t1R, isLong ? ep + rk * t2R : ep - rk * t2R, isLong ? ep + rk * t3R : ep - rk * t3R]
+
+f_regDisp(rc) =>
+    int    _base = nz(rc, 0) % 10
+    int    _vol  = nz(rc, 0) / 10
+    string _tStr = ((_base == 1 or _base == 3) ? "T+" : (_base == 2 or _base == 4) ? "T-" : "R")
+    string _vStr = _vol == 1 ? " V" : _vol == 2 ? " v" : ""
+    string _disp = _tStr + _vStr
+    color  _bg   = (_base == 1 ? color.new(color.green, 10) : _base == 2 ? color.new(color.red, 10) : _base == 3 ? color.new(color.green, 40) : _base == 4 ? color.new(color.red,  40) : color.new(color.yellow, 30))
+    color  _tc   = (_vol == 1 ? color.new(#00BFFF, 0) : _vol == 2 ? color.new(color.white, 40) : color.white)
+    [_disp, _bg, _tc]
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 7: STATE VARIABLES & HISTORICAL ARRAYS
+// ═══════════════════════════════════════════════════════════════════════════
+var string tradeDir     = "NONE"
+var bool   inTrade      = false
+var float  entryPx      = 0.0
+var float  sl1          = 0.0
+var float  sl2          = 0.0
+var float  tsl          = 0.0
+var float  tp1          = 0.0
+var float  tp2          = 0.0
+var float  tp3          = 0.0
+var bool   t1Hit        = false
+var bool   t2Hit        = false
+var bool   t3Hit        = false
+var bool   profLocked   = false
+var float  peakPx       = 0.0
+var float  troughPx     = 0.0
+var string setupReason  = ""
+var string usedMode     = ""
+var int    exitConfCnt  = 0
+var bool   exitedBar    = false
+var string exitReason   = ""
+var string lastCloseDir = "NONE"
+var float  lastEntryPx  = 0.0
+var float  exitPxFinal  = na
+var int    lastSigBar   = 0
+var int    lastSigState = 0
+
+// Tracking Variables
+var int    totalTrades  = 0
+var int    winTrades    = 0
+var int    lossTrades   = 0
+var float  totalPnL     = 0.0
+var float  grossProfitPct = 0.0
+var float  grossLossPct   = 0.0
+var bool   winCounted   = false
+var bool   lossCounted  = false
+var int    consecLoss   = 0
+var int    pauseUntil   = 0
+var bool   pendingEntry = false
+var bool   pendingLong  = false
+var string pendingSetup = ""
+
+// Tracking Arrays
+var array<string> hDir  = array.new<string>()
+var array<float>  hEnt  = array.new<float>()
+var array<float>  hExit = array.new<float>()
+var array<float>  hPnL  = array.new<float>()
+var array<string> hSet  = array.new<string>()
+var array<float>  pnlRoll = array.new<float>()
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 8: FIVE-GATE SIGNAL CONDITIONS
+// ═══════════════════════════════════════════════════════════════════════════
+bool dataReady = not na(atrV) and not na(adxV) and bar_index >= 200
+float dynMinExtra = (consecLoss >= 3 ? 16.0 : consecLoss == 2 ? 12.0 : consecLoss == 1 ? 8.0 : 0.0)
+float dynMin = float(minScore) + dynMinExtra
+float bodyAbs = math.abs(close - open)
+bool  bodyOK  = bodyAbs >= atrV * 0.15
+bool regimeOK = adxV >= minADX
+bool htfBull  = not useHTF or (ema9_15 > ema21_15 and ema9_15_slope > 0.0)
+bool htfBear  = not useHTF or (ema9_15 < ema21_15 and ema9_15_slope < 0.0)
+bool scoreBull = bullScore >= dynMin
+bool scoreBear = bearScore >= dynMin
+bool confBull = (bullScore - bearScore) >= float(conflictMargin) and bearScore < 45.0
+bool confBear = (bearScore - bullScore) >= float(conflictMargin) and bullScore < 45.0
+bool vbBull   = (volAbove or volSpike) and bodyPct > 0.5 and bodyOK
+bool vbBear   = (volAbove or volSpike) and bodyPct < 0.5 and bodyOK
+bool canSignal = (bar_index - lastSigBar) >= signalCooldown and bar_index > pauseUntil
+
+bool buySignal  = (regimeOK and htfBull and scoreBull and confBull and vbBull and sessionOK and dataReady and canSignal and not inTrade and not pendingEntry and lastSigState <= 0)
+bool sellSignal = (regimeOK and htfBear and scoreBear and confBear and vbBear and sessionOK and dataReady and canSignal and not inTrade and not pendingEntry and lastSigState >= 0)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 9: ENTRY EXECUTION
+// ═══════════════════════════════════════════════════════════════════════════
+exitedBar := false
+
+if buySignal or sellSignal
+    pendingEntry  := true
+    pendingLong   := buySignal
+    pendingSetup  := getSetupReason(buySignal)
+    lastSigBar    := bar_index
+    lastSigState  := buySignal ? 1 : -1
+
+if pendingEntry and not inTrade
+    bool isLong  = pendingLong
+    tradeDir    := isLong ? "LONG" : "SHORT"
+    inTrade     := true
+    entryPx     := open
+    setupReason := pendingSetup
+    pendingEntry := false
+    totalTrades  += 1
+
+    float anchorLow = ta.lowest(low, 3)
+    float anchorHigh = ta.highest(high, 3)
+    [sl1v, sl2v, modeV] = calcSL(isLong, entryPx, anchorLow, anchorHigh)
+    sl1 := sl1v
+    sl2 := sl2v
+    usedMode := modeV
+    tsl := sl1v
+
+    [t1v, t2v, t3v] = calcTargets(isLong, entryPx, sl1)
+    tp1 := t1v
+    tp2 := t2v
+    tp3 := t3v
+    t1Hit := false
+    t2Hit := false
+    t3Hit := false
+    profLocked := false
+    peakPx := entryPx
+    troughPx := entryPx
+    exitConfCnt := 0
+    winCounted := false
+    lossCounted := false
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 10: TARGET & PEAK TRACKING
+// ═══════════════════════════════════════════════════════════════════════════
+if inTrade
+    if tradeDir == "LONG"
+        if high > peakPx
+            peakPx  := high
+        if low > sl1
+            if high >= tp1 and not t1Hit
+                t1Hit := true
+            if high >= tp2 and not t2Hit
+                t2Hit := true
+            if high >= tp3 and not t3Hit
+                t3Hit := true
+    else
+        if low < troughPx
+            troughPx := low
+        if high < sl1
+            if low <= tp1 and not t1Hit
+                t1Hit := true
+            if low <= tp2 and not t2Hit
+                t2Hit := true
+            if low <= tp3 and not t3Hit
+                t3Hit := true
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 11: TRAILING STOP MANAGEMENT
+// ═══════════════════════════════════════════════════════════════════════════
+if inTrade and useTrail
+    float rk = math.abs(entryPx - sl1)
+    if rk > 0.0
+        if tradeDir == "LONG"
+            if lockAtT1 and t1Hit and not profLocked
+                tsl := math.max(tsl, entryPx + rk * 0.4)
+                profLocked := true
+            float currRR = (close - entryPx) / rk
+            if currRR >= trailStartR
+                float loose = (highVol and not t2Hit ? trailMult * 1.5 : t2Hit ? trailMult * 1.3 : trailMult)
+                float newTSL = peakPx - atrV * loose
+                if newTSL > tsl
+                    tsl := newTSL
+        else
+            if lockAtT1 and t1Hit and not profLocked
+                tsl := math.min(tsl, entryPx - rk * 0.4)
+                profLocked := true
+            float currRR = (entryPx - close) / rk
+            if currRR >= trailStartR
+                float loose = (highVol and not t2Hit ? trailMult * 1.5 : t2Hit ? trailMult * 1.3 : trailMult)
+                float newTSL = troughPx + atrV * loose
+                if newTSL < tsl
+                    tsl := newTSL
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 12: EXIT ENGINE — PURE SPOT PnL TRACKING
+// ═══════════════════════════════════════════════════════════════════════════
+bool hardSLLong   = inTrade and tradeDir == "LONG"  and low  < sl1
+bool hardSLShort  = inTrade and tradeDir == "SHORT" and high > sl1
+bool hardSL2Long  = inTrade and tradeDir == "LONG"  and low  < sl2
+bool hardSL2Short = inTrade and tradeDir == "SHORT" and high > sl2
+bool tslBreachL   = inTrade and useTrail and tradeDir == "LONG"  and tsl > sl1  and low  < tsl
+bool tslBreachS   = inTrade and useTrail and tradeDir == "SHORT" and tsl < sl1  and high > tsl
+
+bool momCondLong  = false
+bool momCondShort = false
+
+if inTrade and tradeDir == "LONG"
+    bool cA = macdL < macdS and macdAccBear
+    bool cB = close < ema13
+    bool cC = rsiV < 45.0 and rsiV < rsiV[1]
+    int  met = (cA ? 1 : 0) + (cB ? 1 : 0) + (cC ? 1 : 0)
+    int  threshold = t1Hit ? 3 : 2
+    exitConfCnt := (met >= threshold ? exitConfCnt + 1 : close > ema9 ? math.max(0, exitConfCnt - 1) : exitConfCnt)
+    momCondLong := exitConfCnt >= exitConfBars and not (high > tp2 and not t2Hit)
+
+if inTrade and tradeDir == "SHORT"
+    bool cA = macdL > macdS and macdAccBull
+    bool cB = close > ema13
+    bool cC = rsiV > 55.0 and rsiV > rsiV[1]
+    int  met = (cA ? 1 : 0) + (cB ? 1 : 0) + (cC ? 1 : 0)
+    int  threshold = t1Hit ? 3 : 2
+    exitConfCnt := (met >= threshold ? exitConfCnt + 1 : close < ema9 ? math.max(0, exitConfCnt - 1) : exitConfCnt)
+    momCondShort := exitConfCnt >= exitConfBars and not (low < tp2 and not t2Hit)
+
+bool doExit = false
+if inTrade
+    if hardSL2Long or hardSL2Short
+        doExit := true
+        exitReason := "Hard SL2 (Max Loss)"
+    else if hardSLLong or hardSLShort
+        doExit := true
+        exitReason := "Hard SL1"
+    else if tslBreachL or tslBreachS
+        doExit := true
+        exitReason := profLocked ? "TSL (Profit Locked)" : "TSL"
+    else if momCondLong or momCondShort
+        doExit := true
+        exitReason := "Momentum Exit"
+
+if doExit and inTrade
+    exitedBar    := true
+    lastCloseDir := tradeDir
+    lastEntryPx  := entryPx
+    float exitPx = (exitReason == "Hard SL2 (Max Loss)" ? sl2 : exitReason == "Hard SL1" ? sl1 : close)
+    exitPxFinal  := exitPx
+
+    float tradePnL = (tradeDir == "LONG" ? ((exitPx - entryPx) / entryPx) * 100.0 : ((entryPx - exitPx) / entryPx) * 100.0)
+    totalPnL += tradePnL
+
+    if tradePnL > 0.0 and not winCounted
+        winTrades += 1
+        winCounted := true
+        consecLoss := 0
+        grossProfitPct += tradePnL
+    if tradePnL <= 0.0 and not lossCounted
+        lossTrades += 1
+        lossCounted := true
+        consecLoss += 1
+        grossLossPct += math.abs(tradePnL)
+        if consecLoss >= maxConsecLoss
+            pauseUntil := bar_index + circuitPause
+
+    if array.size(hDir) >= 10
+        array.shift(hDir)
+        array.shift(hEnt)
+        array.shift(hExit)
+        array.shift(hPnL)
+        array.shift(hSet)
+    array.push(hDir, tradeDir)
+    array.push(hEnt, entryPx)
+    array.push(hExit, exitPx)
+    array.push(hPnL, tradePnL)
+    array.push(hSet, setupReason + " / " + exitReason)
+    if array.size(pnlRoll) >= 20
+        array.shift(pnlRoll)
+    array.push(pnlRoll, tradePnL)
+
+    tradeDir := "NONE"
+    inTrade := false
+    t1Hit := false
+    t2Hit := false
+    t3Hit := false
+    profLocked := false
+    exitConfCnt := 0
+    lastSigState := 0
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 13: LIVE STAT CALCULATIONS
+// ═══════════════════════════════════════════════════════════════════════════
+float winRate = (totalTrades > 0 ? float(winTrades) / float(totalTrades) * 100.0 : 0.0)
+float pnlSigRatio = 0.0
+if array.size(pnlRoll) >= 3
+    float mu  = array.avg(pnlRoll)
+    float sig = array.stdev(pnlRoll)
+    pnlSigRatio := sig > 0.0 ? mu / sig : 0.0
+
+float avgWin = winTrades > 0 ? (grossProfitPct / winTrades) : 0.0
+float avgLoss = lossTrades > 0 ? (grossLossPct / lossTrades) : 1.0
+float halfKelly = 0.0
+
+if totalTrades >= 5 and avgLoss > 0.0
+    float w = winRate / 100.0
+    float empiricalRR = avgWin / avgLoss
+    float k = w - ((1.0 - w) / empiricalRR)
+    halfKelly := math.max(0.0, math.min(k * 50.0, 30.0))
+
+float liveRR  = 0.0
+float livePnL = 0.0
+if inTrade
+    float rk = math.abs(entryPx - sl1)
+    if tradeDir == "LONG"
+        liveRR  := rk > 0.0 ? (close - entryPx) / rk : 0.0
+        livePnL := (close - entryPx) / entryPx * 100.0
+    else
+        liveRR  := rk > 0.0 ? (entryPx - close) / rk : 0.0
+        livePnL := (entryPx - close) / entryPx * 100.0
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 14: VISUALS — EMAs, VWAP, RIBBON, BARCOLOR
+// ═══════════════════════════════════════════════════════════════════════════
+p9  = plot(showMAs and ema9 > 0 ? ema9  : na, "EMA 9",   color.new(color.yellow, 0), 2)
+p21 = plot(showMAs and ema21 > 0 ? ema21 : na, "EMA 21",  color.new(color.aqua,   0), 2)
+plot(showMAs and ema50 > 0 ? ema50  : na, "EMA 50",  color.new(color.orange, 40), 1)
+plot(showMAs and ema200 > 0 ? ema200 : na, "EMA 200", color.new(color.gray,   30), 1)
+plot(vwapV > 0 ? vwapV : na, color=close > vwapV ? color.new(color.lime, 20) : color.new(color.red, 20), linewidth=2, title="VWAP (hlc3)")
+fill(p9, p21, color=ema9 > ema21 ? color.new(color.green, 100 - ribbonOpac) : color.new(color.red, 100 - ribbonOpac))
+bool isRetest = ((lastSigState == 1 and low <= ema9 and low > ema21) or (lastSigState == -1 and high >= ema9 and high < ema21))
+barcolor(buySignal or sellSignal ? color.black : isRetest ? color.orange : na)
+bgcolor(highVol ? color.new(#FF6B6B, 95) : lowVol ? color.new(#4A9EFF, 95) : na, title="Vol Regime")
+bgcolor(t1Hit and not t1Hit[1] ? color.new(color.green, 87) : na, title="T1 Hit")
+bgcolor(t2Hit and not t2Hit[1] ? color.new(color.green, 80) : na, title="T2 Hit")
+bgcolor(t3Hit and not t3Hit[1] ? color.new(color.teal,  78) : na, title="T3 Hit")
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 15: SIGNAL SHAPES & LABELS
+// ═══════════════════════════════════════════════════════════════════════════
+if showPatterns and showPatLabels
+    if patValidBull and str.length(p_bullPatName) > 0
+        label.new(bar_index, low, (patStrongBull ? "* " : "o ") + p_bullPatName, style=label.style_label_up, color=patStrongBull ? color.new(#00CC44, 10) : color.new(color.green, 30), textcolor=color.white, size=size.tiny, yloc=yloc.belowbar, tooltip="VALIDATED BULL PATTERN: " + p_bullPatName + "\nVol: " + str.tostring(relVol,"#.2") + "x" + " | Tier: " + (patStrongBull ? "STRONG" : "STANDARD"))
+    if patValidBear and str.length(p_bearPatName) > 0
+        label.new(bar_index, high, (patStrongBear ? "* " : "o ") + p_bearPatName, style=label.style_label_down, color=patStrongBear ? color.new(#CC0022, 10) : color.new(color.red, 30), textcolor=color.white, size=size.tiny, yloc=yloc.abovebar, tooltip="VALIDATED BEAR PATTERN: " + p_bearPatName + "\nVol: " + str.tostring(relVol,"#.2") + "x" + " | Tier: " + (patStrongBear ? "STRONG" : "STANDARD"))
+    if patFakeBull and showFakePats
+        label.new(bar_index, low, p_fakeBullStr, style=label.style_label_up, color=color.new(color.gray, 65), textcolor=color.new(color.gray, 10), size=size.tiny, yloc=yloc.belowbar, tooltip="REJECTED BULL PATTERN (low vol/size/context)")
+    if patFakeBear and showFakePats
+        label.new(bar_index, high, p_fakeBearStr, style=label.style_label_down, color=color.new(color.gray, 65), textcolor=color.new(color.gray, 10), size=size.tiny, yloc=yloc.abovebar, tooltip="REJECTED BEAR PATTERN (low vol/size/context)")
+
+plotshape(buySignal,  "BUY SIGNAL",  shape.triangleup,   location.belowbar, color.new(color.lime, 0), size=size.normal)
+plotshape(sellSignal, "SELL SIGNAL", shape.triangledown,  location.abovebar, color.new(color.red,  0), size=size.normal)
+plotshape(exitedBar and lastCloseDir == "LONG",  "EXIT LONG",  shape.xcross, location.abovebar, color.new(color.orange, 0), size=size.small)
+plotshape(exitedBar and lastCloseDir == "SHORT", "EXIT SHORT", shape.xcross, location.belowbar, color.new(color.orange, 0), size=size.small)
+
+if buySignal and showLabels
+    string patTxt = (patValidBull and str.length(p_bullPatName) > 0 ? "\n[CP] " + p_bullPatName : "")
+    label.new(bar_index, low, "BUY " + str.tostring(bullScore, "#") + "%\n" + pendingSetup + " | " + volStr + " Vol" + patTxt, style=label.style_label_up, color=color.new(color.lime, 5), textcolor=color.black, size=size.normal, yloc=yloc.belowbar)
+
+if sellSignal and showLabels
+    string patTxt = (patValidBear and str.length(p_bearPatName) > 0 ? "\n[CP] " + p_bearPatName : "")
+    label.new(bar_index, high, "SELL " + str.tostring(bearScore, "#") + "%\n" + pendingSetup + " | " + volStr + " Vol" + patTxt, style=label.style_label_down, color=color.new(color.red, 5), textcolor=color.white, size=size.normal, yloc=yloc.abovebar)
+
+if exitedBar and lastCloseDir == "LONG" and showLabels
+    label.new(bar_index, high, "EXIT LONG\n" + exitReason, style=label.style_label_down, color=color.new(color.orange, 5), textcolor=color.white, size=size.small, yloc=yloc.abovebar)
+if exitedBar and lastCloseDir == "SHORT" and showLabels
+    label.new(bar_index, low, "EXIT SHORT\n" + exitReason, style=label.style_label_up, color=color.new(color.orange, 5), textcolor=color.black, size=size.small, yloc=yloc.belowbar)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 16: SL/TP LEVEL LINES 
+// ═══════════════════════════════════════════════════════════════════════════
+var line  lEntry=na, var label lblEntry=na
+var line  lSL1=na,   var label lblSL1=na
+var line  lSL2=na,   var label lblSL2=na
+var line  lTSL=na,   var label lblTSL=na
+var line  lTP1=na,   var label lblTP1=na
+var line  lTP2=na,   var label lblTP2=na
+var line  lTP3=na,   var label lblTP3=na
+
+if barstate.islast
+    if inTrade and showLevels
+        int bx = bar_index
+        string extMode = extendLines ? extend.right : extend.none
+        int fwd = 8
+
+        if na(lEntry)
+            lEntry   := line.new(bx-1, entryPx, bx+fwd, entryPx, extend=extMode, color=color.white, width=2)
+            lblEntry := label.new(bx+1, entryPx, "ENTRY " + str.tostring(entryPx, "#.##"), style=label.style_label_left, color=color.new(color.white, 10), textcolor=color.black, size=size.small)
+        else
+            line.set_xy1(lEntry, bx-1, entryPx)
+            line.set_xy2(lEntry, bx+fwd, entryPx)
+            line.set_extend(lEntry, extMode)
+            label.set_xy(lblEntry, bx+1, entryPx)
+            label.set_text(lblEntry, "ENTRY " + str.tostring(entryPx, "#.##"))
+
+        float slRiskPct = math.abs(entryPx - sl1) / entryPx * 100.0
+        string sl1Txt = "SL1 " + str.tostring(sl1, "#.##") + " (-" + str.tostring(slRiskPct, "#.1") + "%)"
+        if na(lSL1)
+            lSL1   := line.new(bx-1, sl1, bx+fwd, sl1, extend=extMode, color=color.red, width=2)
+            lblSL1 := label.new(bx+1, sl1, sl1Txt, style=label.style_label_left, color=color.new(color.red, 10), textcolor=color.white, size=size.small)
+        else
+            line.set_xy1(lSL1, bx-1, sl1)
+            line.set_xy2(lSL1, bx+fwd, sl1)
+            line.set_extend(lSL1, extMode)
+            label.set_xy(lblSL1, bx+1, sl1)
+            label.set_text(lblSL1, sl1Txt)
+
+        if not hideFarLevels
+            if na(lSL2)
+                lSL2   := line.new(bx-1, sl2, bx+fwd, sl2, extend=extMode, color=color.new(color.maroon, 30), width=1, style=line.style_dotted)
+                lblSL2 := label.new(bx+1, sl2, "SL2 " + str.tostring(sl2, "#.##"), style=label.style_label_left, color=color.new(color.maroon, 20), textcolor=color.white, size=size.tiny)
+            else
+                line.set_xy1(lSL2, bx-1, sl2)
+                line.set_xy2(lSL2, bx+fwd, sl2)
+                line.set_extend(lSL2, extMode)
+                label.set_xy(lblSL2, bx+1, sl2)
+                label.set_text(lblSL2, "SL2 " + str.tostring(sl2, "#.##"))
+        else
+            if not na(lSL2)
+                line.delete(lSL2)
+                lSL2 := na
+            if not na(lblSL2)
+                label.delete(lblSL2)
+                lblSL2 := na
+
+        bool tslActive = useTrail and (tradeDir == "LONG" ? tsl > sl1 : tsl < sl1)
+        if tslActive
+            color  tslCol = profLocked ? color.green : color.orange
+            string tslTxt = (profLocked ? "TSL LOCKED " : "TSL ") + str.tostring(tsl, "#.##")
+            if na(lTSL)
+                lTSL   := line.new(bx-1, tsl, bx+fwd, tsl, extend=extMode, color=tslCol, width=2, style=line.style_dotted)
+                lblTSL := label.new(bx+1, tsl, tslTxt, style=label.style_label_left, color=color.new(tslCol, 10), textcolor=color.white, size=size.small)
+            else
+                line.set_xy1(lTSL, bx-1, tsl)
+                line.set_xy2(lTSL, bx+fwd, tsl)
+                line.set_extend(lTSL, extMode)
+                line.set_color(lTSL, tslCol)
+                label.set_xy(lblTSL, bx+1, tsl)
+                label.set_text(lblTSL, tslTxt)
+                label.set_color(lblTSL, color.new(tslCol, 10))
+        else
+            if not na(lTSL)
+                line.delete(lTSL)
+                lTSL := na
+                label.delete(lblTSL)
+                lblTSL := na
+
+        color c1 = t1Hit ? color.lime : color.new(color.green, 30)
+        string t1Txt = (t1Hit ? "T1 HIT " : "T1 ") + str.tostring(tp1, "#.##")
+        if na(lTP1)
+            lTP1   := line.new(bx-1, tp1, bx+fwd, tp1, extend=extMode, color=c1, style=line.style_dashed, width=t1Hit ? 2 : 1)
+            lblTP1 := label.new(bx+1, tp1, t1Txt, style=label.style_label_left, color=color.new(color.green, 10), textcolor=color.white, size=size.small)
+        else
+            line.set_xy1(lTP1, bx-1, tp1)
+            line.set_xy2(lTP1, bx+fwd, tp1)
+            line.set_extend(lTP1, extMode)
+            line.set_color(lTP1, c1)
+            line.set_width(lTP1, t1Hit ? 2 : 1)
+            label.set_xy(lblTP1, bx+1, tp1)
+            label.set_text(lblTP1, t1Txt)
+
+        color c2 = t2Hit ? color.lime : color.new(color.green, 20)
+        string t2Txt = (t2Hit ? "T2 HIT " : "T2 ") + str.tostring(tp2, "#.##")
+        if na(lTP2)
+            lTP2   := line.new(bx-1, tp2, bx+fwd, tp2, extend=extMode, color=c2, style=line.style_dashed, width=t2Hit ? 3 : 2)
+            lblTP2 := label.new(bx+1, tp2, t2Txt, style=label.style_label_left, color=color.new(color.green, 10), textcolor=color.white, size=size.small)
+        else
+            line.set_xy1(lTP2, bx-1, tp2)
+            line.set_xy2(lTP2, bx+fwd, tp2)
+            line.set_extend(lTP2, extMode)
+            line.set_color(lTP2, c2)
+            line.set_width(lTP2, t2Hit ? 3 : 2)
+            label.set_xy(lblTP2, bx+1, tp2)
+            label.set_text(lblTP2, t2Txt)
+
+        if not hideFarLevels
+            color c3 = t3Hit ? color.new(color.teal, 0) : color.new(color.teal, 20)
+            string t3Txt = (t3Hit ? "T3 HIT " : "T3 ") + str.tostring(tp3, "#.##")
+            if na(lTP3)
+                lTP3   := line.new(bx-1, tp3, bx+fwd, tp3, extend=extMode, color=c3, width=3)
+                lblTP3 := label.new(bx+1, tp3, t3Txt, style=label.style_label_left, color=color.new(color.teal, 10), textcolor=color.white, size=size.small)
+            else
+                line.set_xy1(lTP3, bx-1, tp3)
+                line.set_xy2(lTP3, bx+fwd, tp3)
+                line.set_extend(lTP3, extMode)
+                line.set_color(lTP3, c3)
+                label.set_xy(lblTP3, bx+1, tp3)
+                label.set_text(lblTP3, t3Txt)
+        else
+            if not na(lTP3)
+                line.delete(lTP3)
+                lTP3 := na
+            if not na(lblTP3)
+                label.delete(lblTP3)
+                lblTP3 := na
+
+    else
+        if not na(lEntry)
+            line.delete(lEntry)
+            lEntry := na
+        if not na(lblEntry)
+            label.delete(lblEntry)
+            lblEntry := na
+        if not na(lSL1)
+            line.delete(lSL1)
+            lSL1 := na
+        if not na(lblSL1)
+            label.delete(lblSL1)
+            lblSL1 := na
+        if not na(lSL2)
+            line.delete(lSL2)
+            lSL2 := na
+        if not na(lblSL2)
+            label.delete(lblSL2)
+            lblSL2 := na
+        if not na(lTSL)
+            line.delete(lTSL)
+            lTSL := na
+        if not na(lblTSL)
+            label.delete(lblTSL)
+            lblTSL := na
+        if not na(lTP1)
+            line.delete(lTP1)
+            lTP1 := na
+        if not na(lblTP1)
+            label.delete(lblTP1)
+            lblTP1 := na
+        if not na(lTP2)
+            line.delete(lTP2)
+            lTP2 := na
+        if not na(lblTP2)
+            label.delete(lblTP2)
+            lblTP2 := na
+        if not na(lTP3)
+            line.delete(lTP3)
+            lTP3 := na
+        if not na(lblTP3)
+            label.delete(lblTP3)
+            lblTP3 := na
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 17: HORIZONTAL DASHBOARD
+// ═══════════════════════════════════════════════════════════════════════════
+var table dash = table.new(f_pos(dashPos), 14, 7, bgcolor=color.new(#070710, 10), border_width=1, border_color=color.new(color.gray, 70), frame_width=2, frame_color=color.new(#FFD700, 50))
+
+if barstate.islast
+    simple string sz = dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small
+
+    // Row 0: System
+    table.cell(dash, 0, 0, "APEX", text_color=color.yellow, bgcolor=color.new(#1A1A2E,0), text_size=sz, text_halign=text.align_center)
+    table.cell(dash, 1, 0, detInst+"|"+timeframe.period+"m", text_color=color.aqua, bgcolor=color.new(#1A1A2E,0), text_size=sz, text_halign=text.align_center)
+    table.cell(dash, 2, 0, "BULL", text_color=color.white, bgcolor=color.new(color.green,25), text_size=sz)
+    table.cell(dash, 3, 0, str.tostring(bullScore,"#.0")+"%", text_color=color.white, bgcolor=color.new(color.green,25), text_size=sz)
+    table.cell(dash, 4, 0, "BEAR", text_color=color.white, bgcolor=color.new(color.red,25), text_size=sz)
+    table.cell(dash, 5, 0, str.tostring(bearScore,"#.0")+"%", text_color=color.white, bgcolor=color.new(color.red,25), text_size=sz)
+    table.cell(dash, 6, 0, "BIAS", text_color=color.white, bgcolor=color.new(#111122,0), text_size=sz)
+    table.cell(dash, 7, 0, biasText, text_color=color.white, bgcolor=biasCol, text_size=sz)
+    f_hcell(dash, 8,  0, "ADX", str.tostring(adxV,"#.1"), adxV>25.0?color.green:adxV>=minADX?color.orange:color.red, sz)
+    f_hcell(dash, 10, 0, "DI+/-", str.tostring(diPlus,"#.0")+"/"+str.tostring(diMinus,"#.0"), diPlus>diMinus?color.green:color.red, sz)
+    f_hcell(dash, 12, 0, "SESS", sessionOK?"OPEN":"BLOCKED", sessionOK?color.green:color.orange, sz)
+
+    // Row 1: Market
+    f_hcell(dash, 0,  1, "VWAP",  close>vwapV?"ABOVE":"BELOW", close>vwapV?color.green:color.red, sz)
+    f_hcell(dash, 2,  1, "RSI",   str.tostring(rsiV,"#.1"), rsiV>55.0?color.green:rsiV<45.0?color.red:color.gray, sz)
+    f_hcell(dash, 4,  1, "5mRSI", str.tostring(rsi5m,"#.1"), rsi5m>50.0?color.green:color.red, sz)
+    f_hcell(dash, 6,  1, "MACD",  macdL>macdS?"BULL":"BEAR", macdL>macdS?color.green:color.red, sz)
+    f_hcell(dash, 8,  1, "HIST",  macdAccBull?"^BULL":macdAccBear?"vBEAR":"FLAT", macdAccBull?color.green:macdAccBear?color.red:color.gray, sz)
+    f_hcell(dash, 10, 1, "EMA",   ema9>ema21?"9>21":"9<21", ema9>ema21?color.green:color.red, sz)
+    f_hcell(dash, 12, 1, "15m",   ema9_15>ema21_15?"BULL":"BEAR", ema9_15>ema21_15?color.green:color.red, sz)
+
+    // Row 2: Trade
+    if inTrade
+        color dirCol = tradeDir=="LONG"?color.green:color.red
+        table.cell(dash, 0, 2, tradeDir, text_color=color.white, bgcolor=dirCol, text_size=sz, text_halign=text.align_center)
+        f_hcell(dash, 1, 2, "PNL", str.tostring(livePnL, "#.2")+"%", livePnL>0?color.green:color.red, sz)
+        f_hcell(dash, 3, 2, "RR",  str.tostring(liveRR, "#.1")+"R", liveRR>0?color.green:color.red, sz)
+        f_hcell(dash, 5, 2, "ENT", str.tostring(entryPx, "#.1"), color.white, sz)
+        f_hcell(dash, 7, 2, "SL",  str.tostring(sl1, "#.1"), color.red, sz)
+        f_hcell(dash, 9, 2, "TP1", str.tostring(tp1, "#.1"), t1Hit?color.lime:color.gray, sz)
+        f_hcell(dash, 11, 2, "TP2", str.tostring(tp2, "#.1"), t2Hit?color.lime:color.gray, sz)
+        table.cell(dash, 13, 2, usedMode, text_color=color.yellow, bgcolor=color.new(#1A1A2E,0), text_size=sz)
+    else
+        table.cell(dash, 0, 2, "WAITING", text_color=color.gray, bgcolor=color.new(#111122,0), text_size=sz, text_halign=text.align_center)
+        table.cell(dash, 1, 2, "No Active Trade", text_color=color.gray, bgcolor=color.new(#111122,0), text_size=sz, text_halign=text.align_left)
+
+    // Row 3: Stats
+    table.cell(dash, 0, 3, "STATS", text_color=color.yellow, bgcolor=color.new(#1A1A2E,0), text_size=sz, text_halign=text.align_center)
+    f_hcell(dash, 1, 3, "TRADES", str.tostring(totalTrades), color.white, sz)
+    f_hcell(dash, 3, 3, "WIN %", str.tostring(winRate, "#.1")+"%", winRate>50?color.green:color.red, sz)
+    f_hcell(dash, 5, 3, "TOT PNL", str.tostring(totalPnL, "#.2")+"%", totalPnL>0?color.green:color.red, sz)
+    f_hcell(dash, 7, 3, "AVG W", str.tostring(avgWin, "#.2")+"%", color.green, sz)
+    f_hcell(dash, 9, 3, "AVG L", str.tostring(avgLoss, "#.2")+"%", color.red, sz)
+    f_hcell(dash, 11, 3, "TARGET", "1.0%+ Daily", color.aqua, sz)
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SECTION 18: TRADE HISTORY PANEL
+// ═══════════════════════════════════════════════════════════════════════════
+var table hist = table.new(f_pos(histPos), 5, 11, bgcolor=color.new(#070710, 10), border_width=1, border_color=color.new(color.gray, 70))
+if barstate.islast and showHistory
+    table.cell(hist, 0, 0, "RECENT TRADES", text_color=color.yellow, bgcolor=color.new(#1A1A2E,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small, text_halign=text.align_center)
+    table.cell(hist, 0, 1, "DIR", text_color=color.silver, bgcolor=color.new(#111122,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+    table.cell(hist, 1, 1, "ENTRY", text_color=color.silver, bgcolor=color.new(#111122,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+    table.cell(hist, 2, 1, "EXIT", text_color=color.silver, bgcolor=color.new(#111122,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+    table.cell(hist, 3, 1, "PNL %", text_color=color.silver, bgcolor=color.new(#111122,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+    table.cell(hist, 4, 1, "REASON", text_color=color.silver, bgcolor=color.new(#111122,0), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+
+    int szHist = array.size(hDir)
+    if szHist > 0
+        for i = 0 to math.min(szHist - 1, 8)
+            int idx = szHist - 1 - i
+            string dir = array.get(hDir, idx)
+            color  c   = dir=="LONG" ? color.green : color.red
+            float  p   = array.get(hPnL, idx)
+            color  pc  = p > 0 ? color.lime : color.red
+
+            table.cell(hist, 0, i+2, dir, text_color=c, bgcolor=color.new(#0D0D1A, 5), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+            table.cell(hist, 1, i+2, str.tostring(array.get(hEnt, idx), "#.1"), text_color=color.white, bgcolor=color.new(#0D0D1A, 5), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+            table.cell(hist, 2, i+2, str.tostring(array.get(hExit, idx), "#.1"), text_color=color.white, bgcolor=color.new(#0D0D1A, 5), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+            table.cell(hist, 3, i+2, str.tostring(p, "#.2")+"%", text_color=pc, bgcolor=color.new(#0D0D1A, 5), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.normal : size.small)
+            table.cell(hist, 4, i+2, array.get(hSet, idx), text_color=color.gray, bgcolor=color.new(#0D0D1A, 5), text_size=dashSzStr == "tiny" ? size.tiny : dashSzStr == "normal" ? size.small : size.small)

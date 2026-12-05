@@ -1,0 +1,16 @@
+AlphaPulse Quant v7.2.3 — Cash Equity Research & Backtest Integrity Release
+
+Retains v7.2.2 charts, strict VCP/pocket/MTF diagnostics, funded paper
+ledger, cash-only filters and real broker-order lock.
+
+Key correctness fixes:
+- No synthetic frontend variant-tournament performance or fake success state.
+- Missing latest source bar never becomes today's observed scanner liquidity/volume.
+- Backtest no fills/stops on forward-filled missing-session bars.
+- Missing terminal price blocks final forced liquidation/performance reporting.
+- In-sample and out-of-sample tournament dates are disjoint.
+- Server returns explicit limitations and labels IID bootstrap research diagnostics.
+- Read-only five-equity 15-minute historical-cache diagnostic supplied.
+
+See docs/V723_RELEASE_NOTES.md and docs/backtest_cache_v723.
+No live broker order submission. No exchange-realistic execution or validated alpha.

@@ -1,0 +1,17 @@
+ALPHAPULSE QUANT v7.2.7 — BROKER-TICK CHRONOLOGY & CASH CHART HARDENING
+
+Base: v7.2.6 Hardened Hybrid. Full existing Pro UI preserved.
+
+Changes:
+1. Broker tick/chart bridge rejects missing, stale, future, unauthenticated,
+   nonfinite, halted or mismatched-exchange packets instead of assigning a
+   synthetic timestamp. Never accepts NFO token as NSE cash chart.
+2. Same-token out-of-order and duplicate packets cannot rewrite candle close.
+   UTC microsecond timestamp retained; sequence ordering is respected.
+3. Aggregation sorts chronological observations before choosing OHLC.
+4. Distribution SHA-256 verifies immutable executable assets without falsely
+   flagging legitimate mutable event/FPI/deals/calendar/NSE master inputs.
+5. Added adversarial tests and actual local HTTP/browser tests.
+
+NO certified broker OMS. NO live trades. NO verified real-market profitability.
+For detailed test results see docs/V727_INDEPENDENT_AUDIT_AND_TESTS.md.

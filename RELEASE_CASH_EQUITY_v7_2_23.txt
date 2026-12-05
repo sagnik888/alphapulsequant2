@@ -1,0 +1,14 @@
+AlphaPulse Quant v7.2.23 — Unified Master Live Data Recovery
+
+AlphaPulse Quant v7.2.23 — Unified Master Source Recovery
+
+Retains the v7.2.21 Full Pro research and guarded-paper system, historical SQLite bars, 11-factor macro engine and 12 metal value-chain overlays.
+
+1. Yahoo daily V8 tries both official query hosts (per-request rate limits maintained); no synthetic quote substitutes.
+2. The provider diagnostic probes the exact USD/INR Yahoo factor and primes its official NSE session when possible.
+3. FII/DII adds independently verified 5/20-session trend sums and explicit source integrity, without treating legacy cache as verified.
+4. Adds adversarial provider recovery and fail-closed tests.
+
+External NSE/Yahoo/Upstox access, cash-wide quote coverage, native Windows acceptance, and broker OMS certification remain unverified. No live orders enabled.
+
+Added Yahoo schema-empty host recovery, source-qualified flow-window and latest observation validation, independent age visibility for NSE deal disclosures, and Windows one-click read-only 11-factor Macro/Metals/NSE refresh with redacted report.

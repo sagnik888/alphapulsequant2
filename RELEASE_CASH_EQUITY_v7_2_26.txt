@@ -1,0 +1,3 @@
+AlphaPulse Quant v7.2.26 — Deep Macro, MCX and Flows Integrity Reaudit
+Adds commodity contract conflict/volume/price-jump validation, exact-source historical returns, broker history preservation, per-config Macro cache isolation, immutable API responses, nonblocking authorized MCX broker refresh with dashboard polling. Tests and source evidence in docs/V7226_REAUDIT_REPORT.md.
+No guaranteed live provider coverage. Not a live OMS certification.

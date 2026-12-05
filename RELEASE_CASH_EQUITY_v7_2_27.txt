@@ -1,0 +1,5 @@
+AlphaPulse Quant v7.2.27 — Macro / MCX / Flows As-Of Integrity
+A code-audited offline release extending v7.2.26: MCX broker mapping cache requalification,
+conflicting daily-close quarantine, official Treasury duplicate rejection, Feb history bootstrap,
+cross-factor as-of synchronization and dashboard diagnostics.
+Live broker source coverage, FII/DII retrieval, Windows behavior and execution safety not certified.

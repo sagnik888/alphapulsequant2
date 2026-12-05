@@ -1,0 +1,3 @@
+AlphaPulse Quant v7.2.25 — Macro & MCX Synchronization Reaudit
+Repaired MCX contract validity/coverage, newest input selection, broker refresh UI, stale Macro shock invalidation, GET/POST parity, and live-vs-scenario UI race.
+No MCX website scraping. No synthetic market observations. Live full-feed coverage remains unverified.
